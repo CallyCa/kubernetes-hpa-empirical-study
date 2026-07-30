@@ -89,7 +89,7 @@ python -m jupyter lab
 Run the notebooks in this order:
 
 ```text
-1_mine_hpa_usage.ipynb
+1_mine_hpa_empirical_study.ipynb
 notebook2/2_1_classify_hpa.ipynb
 notebook2/2_2_classify_hpa.ipynb
 notebook2/2_3_classify_hpa.ipynb
@@ -109,7 +109,7 @@ RUN_LIVE_COLLECTION = (
 )
 ```
 
-In this mode, it reads the frozen CSV files, uses the fixed April 2026 reference timestamp, validates Phase 6, and regenerates only the corrected derived outputs. It does not require a GitHub token and does not refresh repository metadata. Collection cells print a short message indicating that live collection was skipped. The complete April 24 outputs remain in `provenance/1_mine_hpa_usage_executed_2026-04-24.ipynb`.
+In this mode, it reads the frozen CSV files, uses the fixed April 2026 reference timestamp, validates Phase 6, and regenerates only the corrected derived outputs. It does not require a GitHub token and does not refresh repository metadata. Collection cells print a short message indicating that live collection was skipped. The complete April 24 outputs remain in `provenance/1_mine_hpa_empirical_study_executed_2026-04-24.ipynb`.
 
 Notebooks 2 and 3 read the root `data/` directory even when the notebook itself is opened from `notebook2/` or `notebook3/`. Their bootstrap cells verify the SHA-256 hashes of `hpa_repo_aggregated.csv`, `hpa_hfrs.csv`, and `hpa_hfrs_full.csv`. If a downloaded `data.zip` contains the earlier HFRS files, execution stops with an instruction to run Notebook 1 first.
 
