@@ -1,0 +1,68 @@
+# HFRS annotation  |  8/13  [Moderate]
+# Source     : https://github.com/valeriocrecco/FileSurferMicroservices/blob/HEAD/python/src/api/downloadarff/manifests/download-deploy.yaml
+# Repository : github.com/valeriocrecco/FileSurferMicroservices
+# File       : python/src/api/downloadarff/manifests/download-deploy.yaml
+#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)
+#   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
+# ----------------------------------------------------------
+apiVersion: apps/v1  # SR1=+1 (apps/v1)
+kind: Deployment
+metadata:
+  name: downloadarff
+  labels:
+    app: downloadarff
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: downloadarff
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 3
+  template:
+    metadata:
+      labels:
+        app: downloadarff
+    spec:
+      containers:
+        - name: downloadarff
+          image: valerio9723/downloadarff
+          ports:
+            - containerPort: 5001
+          envFrom:
+            - configMapRef:
+                name: downloadarff-configmap
+            - secretRef:
+                name: downloadarff-secret
+          resources:
+            limits:
+              cpu: 300m
+            requests:
+              cpu: 250m
+
+---
+apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
+kind: HorizontalPodAutoscaler
+metadata:
+  name: downloadarff-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: downloadarff
+  minReplicas: 1  # AR1=+1
+  maxReplicas: 5  # AR2=+1
+  behavior:  # CR1=+1
+    scaleDown:  # CR3=+1
+      stabilizationWindowSeconds: 0
+    scaleUp:  # CR2=+1
+      stabilizationWindowSeconds: 0
+  metrics:  # 1 metric(s)
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 30  # AR3=+1 (averageUtilization=30)

@@ -1,0 +1,58 @@
+# HFRS annotation  |  4/13  [Basic]
+# Source     : https://github.com/PallaviTarke/kubernetes/blob/HEAD/Ingressweb/nginx/deploymenthpa.yml
+# Repository : github.com/PallaviTarke/kubernetes
+# File       : Ingressweb/nginx/deploymenthpa.yml
+#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)
+#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
+# ----------------------------------------------------------
+apiVersion: apps/v1  # SR1=+1 (apps/v1)
+kind: Deployment
+metadata:
+  name: deployappfront
+  labels:
+      app: deployappfront
+spec:
+    replicas: 2     #desiredstate
+    strategy:
+          type: RollingUpdate
+    selector:
+          matchLabels:
+            app: deployappfront
+    template:
+        metadata:
+            labels:
+              app: deployappfront
+        spec:
+          containers:
+             - name: frontendapp
+               image: pallavi1104/todo:latest
+               ports:
+                  - containerPort: 80
+                    protocol: TCP
+               resources:
+                  requests:
+                        memory: "64Mi"
+                        cpu: "125m"
+                  limits:
+                        memory: "128Mi"
+                        cpu: "250m"
+---
+apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
+kind: HorizontalPodAutoscaler
+metadata:
+  name: hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: deployappfront
+  minReplicas: 1  # AR1=+1
+  maxReplicas: 4  # AR2=+1
+  metrics:  # 1 metric(s)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 50  # AR3=+1 (averageUtilization=50)

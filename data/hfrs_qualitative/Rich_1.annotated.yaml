@@ -1,0 +1,48 @@
+# HFRS annotation  |  9/13  [Rich]
+# Source     : https://github.com/Pvz25/Sock-Shop-New/blob/HEAD/incident-7-broken-hpa.yaml
+# Repository : github.com/Pvz25/Sock-Shop-New
+# File       : incident-7-broken-hpa.yaml
+#   SR = 2/5  (SR1=1 SR2=0 SR3=1 SR4=0 SR5=0)
+#   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
+# ----------------------------------------------------------
+---
+# INCIDENT 7: Broken HPA Configuration
+# ERROR: Monitoring MEMORY instead of CPU
+# This HPA will NOT scale during CPU spikes because it's watching the wrong metric
+
+apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
+kind: HorizontalPodAutoscaler
+metadata:
+  name: front-end-hpa-broken
+  namespace: sock-shop
+  labels:
+    incident: "7"
+    type: "misconfiguration"
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: front-end
+  minReplicas: 1  # AR1=+1
+  maxReplicas: 10  # AR2=+1
+  metrics:  # 1 metric(s)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: memory  # ❌ WRONG! Should be "cpu"  # SR3=+1 (non-CPU: memory  # ❌ WRONG! Should be "cpu")
+      target:
+        type: Utilization
+        averageUtilization: 80  # Scale when memory > 80%  # AR3=+1 (averageUtilization=80  # Scale when memory > 80%)
+  behavior:  # CR1=+1
+    scaleDown:  # CR3=+1
+      stabilizationWindowSeconds: 300
+    scaleUp:  # CR2=+1
+      stabilizationWindowSeconds: 0
+      policies:
+      - type: Percent  # metric #2: Percent
+        value: 100
+        periodSeconds: 15
+      - type: Pods  # metric #3: Pods
+        value: 4
+        periodSeconds: 15
+      selectPolicy: Max

@@ -118,7 +118,7 @@ AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama3
 AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama34binstruct_rag/level_5/config_4.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama7binstruct/level_3/config_8.yaml,autoscaling/v2beta1,4,2,0,2,1,1,0,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama7binstruct_comb/level_3/config_6.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
-AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,7,3,2,2,1,1,1,0,0,1,0,1,0,1,1,0,0,Moderate
+AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama7binstruct_comb/level_5/config_6.yaml,autoscaling/v2beta2,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama7binstruct_comb/level_5/config_7.yaml,autoscaling/v2beta1,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama7binstruct_fsl/level_3/config_8.yaml,autoscaling/v2beta1,4,2,0,2,1,1,0,0,0,0,0,0,0,1,1,0,0,Basic
@@ -167,7 +167,7 @@ AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct/level_3/conf
 AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_comb/level_3/config_4.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_comb/level_3/config_6.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_comb/level_3/config_9.yaml,autoscaling/v2beta1,5,3,0,2,1,1,0,1,0,0,0,0,0,1,1,0,0,Basic
-AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,7,3,2,2,1,1,1,0,0,1,0,1,0,1,1,0,0,Moderate
+AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_comb/level_5/config_6.yaml,autoscaling/v2beta2,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_comb/level_5/config_7.yaml,autoscaling/v2beta1,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_fsl/level_3/config_8.yaml,autoscaling/v2beta1,4,2,0,2,1,1,0,0,0,0,0,0,0,1,1,0,0,Basic
@@ -219,7 +219,7 @@ AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama34binstruct
 AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama34binstruct_rag/level_5/config_4.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama7binstruct/level_3/config_8.yaml,autoscaling/v2beta1,4,2,0,2,1,1,0,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama7binstruct_comb/level_3/config_6.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
-AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,7,3,2,2,1,1,1,0,0,1,0,1,0,1,1,0,0,Moderate
+AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama7binstruct_comb/level_5/config_6.yaml,autoscaling/v2beta2,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama7binstruct_comb/level_5/config_7.yaml,autoscaling/v2beta1,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama7binstruct_rag/level_5/config_10.yaml,autoscaling/v2beta1,4,2,0,2,1,1,0,0,0,0,0,0,0,1,1,0,0,Basic
@@ -312,7 +312,7 @@ AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/codellama7b_none
 AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/codellama7b_none/level_5/config_8.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/deepseek_cot/level_3/config_10.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/deepseek_cot/level_5/config_8.yaml,autoscaling/v2beta1,4,2,0,2,1,0,0,1,0,0,0,0,0,1,1,0,0,Basic
-AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/deepseek_none/level_5/config_4.yaml,autoscaling/v2beta1,8,4,2,2,1,1,0,1,1,1,0,1,0,1,1,0,0,Moderate
+AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/deepseek_none/level_5/config_4.yaml,autoscaling/v2beta1,6,4,0,2,1,1,0,1,1,0,0,0,0,1,1,0,0,Moderate
 AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/llama_cot/level_5/config_4.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/llama_cot/level_5/config_5.yaml,autoscaling/v2beta2,8,5,0,3,1,1,1,1,1,0,0,0,0,1,1,1,0,Moderate
 AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/llama_none/level_3/config_4.yaml,autoscaling/v2,7,2,2,3,1,1,0,0,0,1,0,1,0,1,1,1,0,Moderate
@@ -369,7 +369,7 @@ AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama34binstr
 AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama34binstruct_rag/level_3/config_6.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama34binstruct_rag/level_5/config_4.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama7binstruct_comb/level_3/config_6.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
-AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,7,3,2,2,1,1,1,0,0,1,0,1,0,1,1,0,0,Moderate
+AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama7binstruct_comb/level_5/config_6.yaml,autoscaling/v2beta2,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama7binstruct_comb/level_5/config_7.yaml,autoscaling/v2beta1,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama7binstruct_rag/level_5/config_10.yaml,autoscaling/v2beta1,4,2,0,2,1,1,0,0,0,0,0,0,0,1,1,0,0,Basic
@@ -582,7 +582,7 @@ Altinn,dialogporten-manifests,manifests/environments/prod/apps/graphql/hpa-min.y
 Altinn,dialogporten-manifests,manifests/environments/prod/apps/service/hpa-min.yaml,autoscaling/v2,2,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,Minimal
 Altinn,dialogporten-manifests,manifests/environments/prod/apps/web-api-eu/hpa-min.yaml,autoscaling/v2,2,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,Minimal
 Altinn,dialogporten-manifests,manifests/environments/prod/apps/web-api-so/hpa-min.yaml,autoscaling/v2,2,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,Minimal
-Aman-Agnihotri,Man-Kahi---Blogging-System,kubernetes/base/services.yaml,autoscaling/v2,10,3,3,4,1,1,1,0,0,0,1,1,1,1,1,1,1,Rich
+Aman-Agnihotri,Man-Kahi---Blogging-System,kubernetes/base/services.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 Amenferjani,sharevest-back,k8s/services/portfolio.yaml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 AmindyaWijegunawardhana,Happy-Tails,kubernetes/horizontal-pod-autoscaler/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 Amitabh-DevOps,dev-gemini-clone,kubernetes/gemini-hpa.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -1344,7 +1344,7 @@ FurkanAtass,Custom-Metric-HPA,hpa.yaml,autoscaling/v2,10,3,4,3,1,0,1,1,0,1,1,1,1
 GF-Hackaton-2025,service-processor,k8s/hpa.yml,autoscaling/v2,6,1,2,3,1,0,0,0,0,1,0,1,0,1,1,1,0,Moderate
 GIC-Assignment-ChatHub,deployment2,k3s/tailchat/tailchat-hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 GKR5413,intelliflow-ai-platform,k8s/hpa/hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
-GMH233,mini_k8s,cmd/kubectl/testyaml/hpa-cpu.yaml,v1,3,0,1,2,0,0,0,0,0,1,0,0,0,1,1,0,0,Basic
+GMH233,mini_k8s,cmd/kubectl/testyaml/hpa-cpu.yaml,v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,1,0,0,Minimal
 GOWREESH07,FatLab,kubernetes-deployment.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 GPSDD,api-infrastructure,artifacts/nginx/nginx-deploy-prod.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 GSA,MasteringAgenticAISystems_supplementals,more_examples/part_07/nim_production_deployment.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
@@ -2365,7 +2365,7 @@ PMeeske,Ouroboros-v2,k8s/webapi-hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1
 PMprojetos,Projeto-de-Escalonamento,autoscaler/hpa.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 POSTECH-SOAT-SALA11,application-avalanches-pagamento-ms,kubernetes/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 PRPO-2025-26,booking-system-monorepo,infra/k8s/hpa.yaml,autoscaling/v2,5,2,0,3,1,1,0,0,0,0,0,0,0,1,1,1,0,Basic
-PS222407,eshop_productservice,k8s.yml,autoscaling/v2,8,2,3,3,1,1,0,0,0,0,1,1,1,1,1,1,0,Moderate
+PS222407,eshop_productservice,k8s.yml,autoscaling/v2,9,2,4,3,1,1,0,0,0,1,1,1,1,1,1,1,0,Rich
 PacktPublishing,Accelerating-DevSecOps-on-AWS,chapter-08/CatalogApp/catalog_detail/kubespec/canary/catalogdetailcanarydeploy.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 PacktPublishing,Accelerating-DevSecOps-on-AWS,chapter-08/hpa.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 PacktPublishing,Accelerating-DevSecOps-on-AWS,chapter-09/catalog_detail/kubespec/canary/catalogdetailcanarydeploy.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -2416,7 +2416,7 @@ PawaraGunathilaka,a-skyu-gitops-2f49ccba,kustomize/base/y/hpa-v1-0-0.yaml,autosc
 PeculiarRP,DevOpsFront,miniqube/backend-horizontalpodautoscaler.yaml,autoscaling/v2,6,1,2,3,1,0,0,0,0,1,0,1,0,1,1,1,0,Moderate
 PedroDSFerreira,review-it,manifests/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 PedroGuilhermeSilv,full-cycle,aulas/kubernetes/k8s/hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-PedroHenriques,reference_data,src/Notification/Infrastructure/hpa.yml,autoscaling/v2,10,3,4,3,1,1,1,0,0,1,1,1,1,1,1,1,0,Rich
+PedroHenriques,reference_data,src/Notification/Infrastructure/hpa.yml,autoscaling/v2,9,3,4,2,1,1,1,0,0,1,1,1,1,1,0,1,0,Rich
 PedroPadilhaPortella,Alura-Cursos,Alura-DevOps/Kubernetes/noticias/portal-noticias-hpa.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 Pedrom2002,energy-forecast-pt,deploy/k8s/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 PengyuChen01,grpc_microservice,k8s/hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
@@ -2522,7 +2522,7 @@ RESTfulAyush,self-heal-platform-config,base/react-app/hpa.yaml,autoscaling/v2,4,
 RESTfulAyush,self-heal-platform-config,base/sample-app/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 REVAN-1,k8s-ops,clusters/talos-pve/apps/immich/helmrelease.yaml,autoscaling/v2,9,2,4,3,1,1,0,0,0,1,1,1,1,1,1,1,0,Rich
 RHUDHRESH,illegal_sales_software,kubernetes/redis-deployment.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
-RYANCOAL9999,DisSystem,kubernetes/scaling/hpa_publisher.yaml,autoscaling/v1,10,2,4,4,0,1,1,0,0,1,1,1,1,1,1,1,1,Rich
+RYANCOAL9999,DisSystem,kubernetes/scaling/hpa_publisher.yaml,autoscaling/v1,6,2,0,4,0,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 RZPJR,auth,kubernetes/deploy-prod.yaml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 RaazVansh,backend-task,k8s/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 Rackal337,k8s,hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -3189,10 +3189,10 @@ Vr978,med-verify,k8s/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,
 VrushankPatel,auctionflow,infrastructure/k8s/k8s/auction-payments-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 VuTLy,learn_kubernetes,web-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 VytasKer,Fintegrate,kubernetes/hpa/customer-service-hpa.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
-WANGWENZHOU99,wujindelagelangri,kubernetes/config/app.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
+WANGWENZHOU99,wujindelagelangri,kubernetes/config/app.yaml,autoscaling/v2beta1,4,3,0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,Basic
 Wael-BenAbid,pfe,kubernetes/autoscaling/frontend-hpa.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 WailSalutem-Health-Care,organization-service,k8s/base/hpa.yml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
-Waseem786555,Pi,kubernetes/config/app.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
+Waseem786555,Pi,kubernetes/config/app.yaml,autoscaling/v2beta1,4,3,0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,Basic
 Wealthy-grace,house-Property-service,k8s/property-service.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 Web8kameleon-hub,clisonix.com,k8s/01-namespace-config.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 WebSpellChecker,wproofreader-helm,manifests/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -3448,8 +3448,8 @@ aiminnovations,_aim_olmocr,gcp-deployment/kubernetes/hpa.yaml,autoscaling/v2,10,
 aiotrope,magnetar,kubernetes/qa-api-deployment-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 aipilotbyjd,n8n-ai,infra/k8s/hpa-custom-metrics.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 airavata-courses,DCoders,datasource_service/k8s_deployments/autoscaler.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-airavata-courses,PixelGram,OpenShift/openshift.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-airavata-courses,PixelGram,k8s/kube.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
+airavata-courses,PixelGram,OpenShift/openshift.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
+airavata-courses,PixelGram,k8s/kube.yaml,autoscaling/v2beta1,2,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,Minimal
 airavata-courses,terra,Kubernetes files/Horizontal-scaling.yaml,autoscaling/v2,5,2,0,3,1,0,1,0,0,0,0,0,0,1,1,1,0,Basic
 airellbachtiar,RaffleShopping-Backend,.kubernetes/raffleshopping-services-raffleevents-api-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 airshhlay,cs3219-project-ay2122-2122-s1-g15,kubernetes/client.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -3685,7 +3685,7 @@ andrewferguson,corekube-worker,simple.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,
 andrianrf,belajar-kubernetes,examples/horizontal-pod-autoscaler.yaml,autoscaling/v2beta2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 andrsg0,TicketBuster,k8s/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 andy-hoffman,critter-analytics,k8s/keda-scaling.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
-andypangaribuan,squirrel,template/hpa.yml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
+andypangaribuan,squirrel,template/hpa.yml,autoscaling/v2,10,3,4,3,1,1,1,0,0,1,1,1,1,1,0,1,1,Rich
 angelnogueda,ibm-aiops-deployer,tools/97_addons/experimental/zabbix/TEST/kubernetes.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 angelogzz,BCDV-4032,Lab4/scaling.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 aniasse,Distributed-realtime-media-plateform,k8s/hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
@@ -4319,7 +4319,7 @@ cloudacode,hello-kubernetes,docs/hello-kubernetes/section03/snippets/nginx-hpa.y
 cloudogu,spring-k8s-demo,deployment/scale-on-promql.yml,autoscaling/v2beta1,4,2,0,2,1,0,0,1,0,0,0,0,0,1,1,0,0,Basic
 cloudoi-kuku,aspnet-core-training,Module13-Building-Microservices/kubernetes-generic/services/api-gateway.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
 cloudopsdays,dreamkast-infra_codt2022,manifests/app/dreamkast/overlays/staging/main/hpa.yaml,autoscaling/v2beta2,6,1,2,3,1,0,0,0,0,1,0,1,0,1,1,1,0,Moderate
-cloudymoma,rustmq,gke/base/hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
+cloudymoma,rustmq,gke/base/hpa.yaml,autoscaling/v2,12,5,4,3,1,1,1,1,1,1,1,1,1,1,0,1,1,Highly Rich
 cloudymoma,rustmq,gke/manifests/overlays/dev/patches/hpa-patch.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 cmattos58,YAMLs,hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 cmcconnell1,ai-service-operator,config/samples/eks/ai_v1_aiservice.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
@@ -4582,7 +4582,7 @@ deib-polimi,serverless-sock-shop,deploy/sock-shop-openfaas/hpa_rt/user-svc-regis
 deib-polimi,serverless-sock-shop,deploy/sock-shop-openfaas/hpa_rt/user-svc.yaml,autoscaling/v2beta2,10,3,4,3,1,0,1,1,0,1,1,1,1,1,1,1,0,Rich
 deirofelippe,teste-tecnico-nimbus,k8s/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 deiserech,fiap-solidarity-connection-donors,k8s/hpa.yaml,autoscaling/v2,8,3,2,3,1,1,1,0,0,1,0,1,0,1,1,1,0,Moderate
-delta-exchange,chatwoot,kubernetes/deployment-template-rails.yml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
+delta-exchange,chatwoot,kubernetes/deployment-template-rails.yml,autoscaling/v2,10,3,4,3,1,1,1,0,0,1,1,1,1,1,0,1,1,Rich
 dembskii,KnowIt,k8s/services/gateway/gateway-hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 demi1230,sharnom,k8s/hpa.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 demo-decapod10,c37261e1i-manifests,c37261e1i/service-mesh/istio-egress-gateway/HorizontalPodAutoscaler_istio-egress-gateway.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -4640,7 +4640,7 @@ devops-pro-mota,ALM-k8s,ns-integrador/repo-seg-18-53/prd/hpa.yml,autoscaling/v1,
 devops-pro-mota,ALM-k8s,ns-integrador/worker-processa-dados/hml/hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 devops-pro-mota,ALM-k8s,ns-integrador/worker-processa-repo/dev/hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 devops-pro-mota,ALM-k8s,ns-integrador/worker-processa-repo/prd/hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-devops-pro-mota,k8s-template,hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
+devops-pro-mota,k8s-template,hpa.yml,autoscaling/v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,Minimal
 devops4solutions,kubernetes-code,nginx/eks_auto/hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 devops979,EksCluster-usecase-09,k8s/appointment-service/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 devopsbox-io,example-istio-hpa,hpa.yaml,autoscaling/v2beta2,6,3,0,3,1,0,1,1,0,0,0,0,0,1,1,1,0,Moderate
@@ -4824,7 +4824,7 @@ ehabzaki,kubernetes_demo,kubernetes/hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0
 ehafenmaier,boot-dev,kubernetes/testcpu-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 ehddlf5709,argocd,hpa_tomcat.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 ehpc,ehpc.io-configs,k8s/100-ehpc-io/main-page-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-eipp,smm-architect,infrastructure/kubernetes/helm/smm-architect/rendered.yaml,autoscaling/v2,10,3,3,4,1,1,1,0,0,0,1,1,1,1,1,1,1,Rich
+eipp,smm-architect,infrastructure/kubernetes/helm/smm-architect/rendered.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 eishafarrukhw,shahroze-malik-simple-inventory-app,backend/kube/hpa.yml,autoscaling/v2beta2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 eishafarrukhw,shahroze-malik-simple-inventory-app,frontend/kube/hpa.yml,autoscaling/v2beta2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 eislab-cps,d7024e,lectures/demo/autoscaler_demo/autoscaler.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
@@ -4902,7 +4902,7 @@ erickcp,istio-erick,istio.yaml,autoscaling/v2beta1,4,2,0,2,1,1,0,0,0,0,0,0,0,1,1
 erickdsama,testzeb,k8s/autoscaler.yaml,autoscaling/v2beta2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
 erikalima,mba-fase4,deploy.yml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 erithy25,Veritas,infrastructure/kubernetes/base/gateway/deployment.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
-erkerc,gitops-demo,applications/demo-windows-vmpool/manifests/hpa.yaml,autoscaling/v1,5,0,2,3,0,0,0,0,0,1,0,1,0,1,1,1,0,Basic
+erkerc,gitops-demo,applications/demo-windows-vmpool/manifests/hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 erkules,k8sworkshop,ArgoCD/Drifts/2pods/Setup/hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 erkules,k8sworkshop,ArgoCD/Drifts/multiexample/Setup/hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 erloma,Manaflo,backend/user-service/infrastructure/user-service-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -4922,7 +4922,7 @@ euchekavelo,sentiment-analyzer-service,k8s/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,
 eugenyefimov,Project-5,infrastructure/kubernetes/deployments/user-service.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 eumel8,k8s-stresstest,kubernetes/hpa.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 eunsu-park,study-hub,examples/Kubernetes/13_autoscaling.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
-eunsu-park,study-hub,exercises/Kubernetes/13_autoscaling.yaml,autoscaling/v2,4,1,3,0,1,0,0,0,0,0,1,1,1,0,0,0,0,Basic
+eunsu-park,study-hub,exercises/Kubernetes/13_autoscaling.yaml,autoscaling/v2,7,1,4,2,1,0,0,0,0,1,1,1,1,1,1,0,0,Moderate
 euvhmac,prj-meteo-rag,k8s/hpa.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
 evandromatossi,Troubleshooting-kubernetes,horizontalPodAutoscaler.yaml,autoscaling/v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,1,0,0,Minimal
 evandromatossi,Troubleshooting-kubernetes,hpa-aks-memory-and-cpu.yaml,autoscaling/v2beta2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
@@ -5246,8 +5246,8 @@ geekychris,webhook_infra,deploy/k8s/ingestion-router.yaml,autoscaling/v2,4,1,0,3
 geekychris,webhook_infra,deploy/k8s/webhook-dispatcher.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 geffersonFerraz,hello-k8s-world,k8s/geffws-autoscaling.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 gehadgkamel,deploy_eks,k8s/manifests/3-hpa/3-hpa.yaml,,6,2,0,4,0,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
-genixpro,scopeberry,deployment/api/api_autoscaler.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-genixpro,scopeberry,deployment/frontend/frontend_autoscaler.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
+genixpro,scopeberry,deployment/api/api_autoscaler.yaml,autoscaling/v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,Minimal
+genixpro,scopeberry,deployment/frontend/frontend_autoscaler.yaml,autoscaling/v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,Minimal
 genosis18m,log-parser-mind,deployments/k8s/compression-deployment.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 gentildf,desafio-devops,terraform/hpa.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 geo1796,vdm-draft,k8s/backend/hpa.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -5345,14 +5345,14 @@ goingdark-social,IaC,kubernetes/apps/platform/mastodon/base/resources/autoscalin
 goingdark-social,IaC,kubernetes/apps/platform/mastodon/base/resources/autoscaling/web-hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 goingdark-social,IaC,kubernetes/apps/platform/mastodon/overlays/prod/patches/hpa-replicas.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 goldenjeffempire,echoverse,k8s/hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
-goldiusleonard,Portfolio,ud_project/amu-categoryengine/k8s-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-goldiusleonard,Portfolio,ud_project/apas-sentimentanalysis/k8s-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-goldiusleonard,Portfolio,ud_project/kianggeh/k8s-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-goldiusleonard,Portfolio,ud_project/koohrang-commentrisk/k8s-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-goldiusleonard,Portfolio,ud_project/newsapi/k8s-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-goldiusleonard,Portfolio,ud_project/radar-frontend/k8s-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-goldiusleonard,Portfolio,ud_project/sedim/k8s-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-goldiusleonard,Portfolio,ud_project/volga-audioprocess/k8s-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
+goldiusleonard,Portfolio,ud_project/amu-categoryengine/k8s-hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
+goldiusleonard,Portfolio,ud_project/apas-sentimentanalysis/k8s-hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
+goldiusleonard,Portfolio,ud_project/kianggeh/k8s-hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
+goldiusleonard,Portfolio,ud_project/koohrang-commentrisk/k8s-hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
+goldiusleonard,Portfolio,ud_project/newsapi/k8s-hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
+goldiusleonard,Portfolio,ud_project/radar-frontend/k8s-hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
+goldiusleonard,Portfolio,ud_project/sedim/k8s-hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
+goldiusleonard,Portfolio,ud_project/volga-audioprocess/k8s-hpa.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
 golibs-starter,golib-sample,k8s/internal/main.uat.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 golibs-starter,golib-sample,k8s/public/main.qc.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 golibs-starter,golib-sample,k8s/public/main.uat.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -5432,7 +5432,7 @@ hamonangann,thesis,cluster/pods/scenario-threshold-60percentCPU.yaml,autoscaling
 hamzaacode,sell-flow,k8s/sell-flow/hpa/hpa.yml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 hamzaacode,spring-boot-k8s-demo,k8s/prod.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 hamzazakakhan,sentinel-os,infrastructure/kubernetes/base/api-gateway-deployment.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
-hanamagouda9611,kubernetes-yaml-examples,hpa.yaml,autoscaling/v2,10,3,3,4,1,1,1,0,0,0,1,1,1,1,1,1,1,Rich
+hanamagouda9611,kubernetes-yaml-examples,hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 hanbyeolki,k8s-manifest-repo,OCP/base/nginx-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 hanbyeolki,k8s-manifest-repo,OCP/overlays/dev/flask-hpa-patch.yaml,autoscaling/v1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Minimal
 handong32,peakler,experiments/ccgrid/hotelres_compare_graph/hpa_hoteres/hpa-memcached-profile.yaml,autoscaling/v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,1,0,0,Minimal
@@ -5722,7 +5722,7 @@ iemafzalhassan,EasyShop,kubernetes/11-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,
 ifundeasy,test-loadbalancer,3-ns-one/http-server-2/deployment.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 ignaciochemes,massive-s3-uploader,k8s/04-hpa.yml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
 ignaciochemes,votarg-backend,Kubernetes/hpa.yml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
-igor-henriques,AzulDeployFilesGenerator,src/AzulDeployFilesGenerator.Application/Files/Consumer/k8sdeploy.yaml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
+igor-henriques,AzulDeployFilesGenerator,src/AzulDeployFilesGenerator.Application/Files/Consumer/k8sdeploy.yaml,autoscaling/v2,5,3,0,2,1,1,1,0,0,0,0,0,0,1,0,1,0,Basic
 igorartao,k8s-infrastructure,k8s/autoscaling.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 igorartao,tech-challenge-fase2,lanchonete/k8s/as-is/autoscaling.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 igorartao,tech-challenge-fase3,lanchonete/k8s/as-is/autoscaling.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -5932,7 +5932,7 @@ jetstack,gke-simple-custom-ingress,applications.yaml,autoscaling/v1,4,1,0,3,0,1,
 jferjfer,E-comerce,k8s/autoscaling/hpa.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 jgnoguer,uoc-tfg,flux/infrastructure/knative/kourier.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 jgnoguer,uoc-tfg,flux/infrastructure/knative/mt-channel-broker.yaml,autoscaling/v2,5,2,0,3,1,1,0,0,0,0,0,0,0,1,1,1,0,Basic
-jguillemat,rhthsa-openshift-demo,manifests/backend-cpu-hpa.yaml,autoscaling/v1,7,0,4,3,0,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
+jguillemat,rhthsa-openshift-demo,manifests/backend-cpu-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 jguillemat,rhthsa-openshift-demo,manifests/todo-kustomize/overlays/prod/todo-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 jha-harness,hello-app-k8s,manifests/helloweb-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 jha-smriti,merchant-pulse-mvp,k8s/base/ml-service.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -6217,7 +6217,7 @@ karthi07,hasura-next-todo,k8s-manifest/tutorials/frontend/vectordbs/tutorial-sit
 karthi07,hasura-next-todo,k8s-manifest/tutorials/graphql/intro-graphql/tutorial-site-es/hpa.yaml,autoscaling/v2beta2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 karthickselvamdbt,Guacamole,guacamole/performance-optimization.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 kartikxsahu,quiccklabs,workshops/mlep-qwiklabs/tfserving-canary-gke/archive/tf-serving.old/tfserving-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-kasaranenikarthik,owl,server/k8s/dump.yaml,autoscaling/v2,12,5,3,4,1,1,1,1,1,0,1,1,1,1,1,1,1,Highly Rich
+kasaranenikarthik,owl,server/k8s/dump.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 kasbench,globeco-portfolio-service,k8s/base/hpa-optimized.yaml,autoscaling/v2,9,3,4,2,1,1,1,0,0,1,1,1,1,0,0,1,1,Rich
 kasbench,globeco-portfolio-service,k8s/overlays/development/hpa-patch.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 kashyapkurmilla,e-Commerce-Docker,kubernetes/testing/hpa-python-server.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -6361,7 +6361,7 @@ krozenking,ALT_LAS,proje_dosyalari/kubernetes-manifests/autoscaling/prometheus-h
 krozenking,ALT_LAS,proje_dosyalari/kubernetes-manifests/autoscaling/segmentation-service-hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 krzemienski,repo-nexus,kubernetes/hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 ksatyam84,sample-grpc,manifests/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-kseremet,openshift-virtualization-demo,applications/demo-windows-vmpool/manifests/hpa.yaml,autoscaling/v1,5,0,2,3,0,0,0,0,0,1,0,1,0,1,1,1,0,Basic
+kseremet,openshift-virtualization-demo,applications/demo-windows-vmpool/manifests/hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 kserge2001,k8s,replica-services/nnwebserver-hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 ksga-11th-generation-advance-course,spring_microservcie_fin_track_infra,client-event-service/02-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 kshaanu,kubernetes,kub.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -6425,7 +6425,7 @@ kuehara,x-ai-studio,k8s/pipeline-runner/hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1
 kuehara,x-ai-studio,k8s/studio-app/deployment.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 kuehara,x-ai-studio,k8s/studio-app/hpa-cloudwatch.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 kulasekara02,DEVOPS-PLATFORM-MASTER,infra/k8s/base/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
-kulkarnisriranga9676,EFK,deploy.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
+kulkarnisriranga9676,EFK,deploy.yaml,autoscaling/v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,Minimal
 kumarchetan-1,week-37.1-horizontal-pod-node-autoscaler,deployment.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 kumarkvk,azaks_deployments,hpak8s/hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 kumcp,k8s_learning_example,example/L4/HorizontalPodAutoscaler.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -6498,7 +6498,7 @@ lbaf23,ptm-leaderboard,yaml/send-hpa.yml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0
 lbaf23,ptm-leaderboard,yaml/web-hpa.yml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
 lbalbi00,gitops-blog-course,k8s/blog/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 lbaowei,CFDSA-Precourse,day02/BEAR/dov-deploy.yaml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
-lc-2025,kubernetes,examples/manifests/horizontalpodautoscaler.yaml,autoscaling/v1,5,0,2,3,0,0,0,0,0,1,0,1,0,1,1,1,0,Basic
+lc-2025,kubernetes,examples/manifests/horizontalpodautoscaler.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 lc-2025,kubernetes-configurations,manifests/base/horizontalpodautoscaler.yaml,autoscaling/v2,6,1,2,3,1,0,0,0,0,1,0,1,0,1,1,1,0,Moderate
 lcanady,MushcodeMCP,deploy/kubernetes/mushcode-mcp.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 ldnicolasmay,kiamol,ch19/pi/hpa-cpu.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -6519,7 +6519,7 @@ leedh971009,aws5team,yaml_redis/hpa_tomcat.yaml,autoscaling/v1,4,1,0,3,0,1,0,0,0
 leedonggyu1848,image-trans,provisioning/hpa.yaml,autoscaling/v2,6,3,0,3,1,0,1,1,0,0,0,0,0,1,1,1,0,Moderate
 leegunsun,javatest,k8s/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 leeisman,game_production,deploy/k8s/app/user-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-lelongc,devops,my-website/docs/k8s/00.k8s-manifests/autoscaling/hpa.yaml,autoscaling/v2,10,3,3,4,1,1,1,0,0,0,1,1,1,1,1,1,1,Rich
+lelongc,devops,my-website/docs/k8s/00.k8s-manifests/autoscaling/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 lenguyen2592004,product-recommend,k8s/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 lenin884,interview,k8s/hpa/v2/deploy/hpa_v2.yml,autoscaling/v2beta2,6,3,0,3,1,0,1,1,0,0,0,0,0,1,1,1,0,Moderate
 lenisha,aks-tests,demos/captureorder/captureorder-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -6700,7 +6700,7 @@ mailxem,devops,manifests/payments-deployment.yaml,autoscaling/v2,4,1,0,3,1,0,0,0
 maitmus,k8s,deploy/backend-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 maitmus,k8s,deploy/frontend-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 maitmus,pcg-spring,deploy/app-deployment.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-majeed4u,kustomization-deployment-laravel,base/hpa.yaml,autoscaling/v2,10,3,3,4,1,1,1,0,0,0,1,1,1,1,1,1,1,Rich
+majeed4u,kustomization-deployment-laravel,base/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 majeed4u,kustomization-deployment-laravel,overlays/dev/hpa-patch.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 majeed4u,kustomization-deployment-laravel,overlays/prod/hpa-patch.yaml,autoscaling/v2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 major-sd,devops-ci-cd,k8s/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -6810,12 +6810,12 @@ mayocream,pfn_coding,kubernetes/manifests.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0
 mayukh551,Expense-tracker-backend,k8s/server-hpa.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 mayurbadgujar03,Distributed-Flash-Sale-Engine,K8s/hpa.yaml,autoscaling/v2,5,2,0,3,1,1,0,0,0,0,0,0,0,1,1,1,0,Basic
 mbdebian,idorg-devops,gcp/k8s/satellite/autoscalers/link-checker.yml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-mberthos,curso-alura-azure,deploy/dev/deployment.yml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
+mberthos,curso-alura-azure,deploy/dev/deployment.yml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,0,1,0,Basic
 mberthos,gitops-istio-flagger,kustomize-flux/base/helloworld-hpa.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 mberthos,gitops-istio-flagger,kustomize/base/helloworld-hpa.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 mberthos,science,flagger/app-flagger.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 mbiskho,tamlops,kubernetes/inference-prev/hpa.yaml,autoscaling/v2beta2,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
-mbuaku,purpose-planner-services,k8s-manifests/hpa.yaml,autoscaling/v2,10,3,3,4,1,1,1,0,0,0,1,1,1,1,1,1,1,Rich
+mbuaku,purpose-planner-services,k8s-manifests/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 mccabetrow,capsight,infrastructure/kubernetes/autoscaling.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 mcshooter,MyDummyApp,src/kubernetes-resource.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 md82680,Boston-RE-Sale-Probability-Model,.history/k8s/deployment_20250416104010.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -6838,11 +6838,11 @@ medi-platform,medi-aide-microservices,kubernetes/base/services/payment-service.y
 medi-platform,medi-aide-microservices,kubernetes/base/services/training-service.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 meecha-org,meecha-k8s,app.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
 meenler,app-config-argo,k8s_manifests/production/k8s.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-meetpatel1111,one-click-k8s-deployment,k8s/k8sgpt-google.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
-meetpatel1111,one-click-k8s-deployment,k8s/k8sgpt-openai.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
-meetpatel1111,one-click-k8s-deployment,k8s/nodejs-app.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
-meetpatel1111,one-click-k8s-deployment-azure,k8s/k8sgpt-google.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
-meetpatel1111,one-click-k8s-deployment-azure,k8s/k8sgpt-openai.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
+meetpatel1111,one-click-k8s-deployment,k8s/k8sgpt-google.yaml,autoscaling/v2,7,1,4,2,1,0,0,0,0,1,1,1,1,1,0,1,0,Moderate
+meetpatel1111,one-click-k8s-deployment,k8s/k8sgpt-openai.yaml,autoscaling/v2,7,1,4,2,1,0,0,0,0,1,1,1,1,1,0,1,0,Moderate
+meetpatel1111,one-click-k8s-deployment,k8s/nodejs-app.yaml,autoscaling/v2,7,1,4,2,1,0,0,0,0,1,1,1,1,1,0,1,0,Moderate
+meetpatel1111,one-click-k8s-deployment-azure,k8s/k8sgpt-google.yaml,autoscaling/v2,7,1,4,2,1,0,0,0,0,1,1,1,1,1,0,1,0,Moderate
+meetpatel1111,one-click-k8s-deployment-azure,k8s/k8sgpt-openai.yaml,autoscaling/v2,7,1,4,2,1,0,0,0,0,1,1,1,1,1,0,1,0,Moderate
 megaraj-p,java-blog-microservices,k8s/search-service/deployment.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 megaraj-p,java-blog-microservices,k8s/user-service/deployment.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 meghrajpawar1232,Tutorials,lessons/143/istiod/autoscale.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -7099,7 +7099,7 @@ mrschyzo-trb,search-update-listener,listener.yaml,autoscaling/v2beta2,11,5,2,4,1
 mrseck,devops_labs,lab3/13-hpa-scaling.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 msathe-tech,gke-elasticity,autoscale-on-external-metric/k8s/hpc-job-processor-hpa.yaml,autoscaling/v2,6,3,0,3,1,0,1,1,0,0,0,0,0,1,1,1,0,Moderate
 msathe-tech,gke-elasticity,hpc-demo/k8s/hpc-job-processor-hpa-100.yaml,autoscaling/v2,10,3,4,3,1,0,1,1,0,1,1,1,1,1,1,1,0,Rich
-mschreib28,research-agents-tmux-orchestration,sms-booking-assistant/aws/eks-autoscaling.yaml,autoscaling.k8s.io/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
+mschreib28,research-agents-tmux-orchestration,sms-booking-assistant/aws/eks-autoscaling.yaml,autoscaling.k8s.io/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 msdeepak052,tours-and-travels-webapp,k8s-app-manifests/tours-travels-webapp-hpa.yml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 msfidelis,istio-disaster-recovery,istio/00-raw-workload/clients-api.yml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 msfidelis,istio-disaster-recovery,istio/01-retry/orders-api.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -7943,7 +7943,7 @@ quanted,vb_kube,k8s/vb-dask-worker-hpa.yml,autoscaling/v2beta2,5,2,0,3,1,0,1,0,0
 quantumsheep,noise-explorer,.deploy/k8s/03-scaler.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 quay,quay-operator,kustomize/components/horizontalpodautoscaler/clair.horizontalpodautoscaler.yaml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 quay,quay-operator,kustomize/components/horizontalpodautoscaler/mirror.horizontalpodautoscaler.yaml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
-quckapp,infrastructure,k8s/services/spring-boot/auth-service.yaml,autoscaling/api/v1,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
+quckapp,infrastructure,k8s/services/spring-boot/auth-service.yaml,autoscaling/api/v1,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 ques0942,k8s-hpa-sample,base.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 ques0942,k8s-hpa-sample,no_replicas.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 qxprakash,uppy-stackblitz,packages/@uppy/companion/infra/kube/companion/companion-kube.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -8036,11 +8036,11 @@ rakesh-nandakumar,mullla-project-all,kubernetes/order-service.yaml,autoscaling/v
 rakshitgondwal,gitopscon-eu-2023,observability/hpa.yaml,autoscaling/v2,6,3,0,3,1,0,1,1,0,0,0,0,0,1,1,1,0,Moderate
 rakshitgondwal,keptn-contributor-meet-demo,hpa.yaml,autoscaling/v2,6,3,0,3,1,0,1,1,0,0,0,0,0,1,1,1,0,Moderate
 rakugama,emwcon-demo,hpa.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-ralph-church,Utility-APIs,k8s.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
+ralph-church,Utility-APIs,k8s.yaml,autoscaling/v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,Minimal
 ralphvalcin,decentralize-video-app,k8s/multi-region/hpa-enhanced.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 ramachanderraja,Project-Aether-Enterprise,infrastructure/kubernetes/base/backend-service.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
-ramakrishna2709,DevOpsTraining,Project/Apps-with-Kuberntes/apipipeline/kube/hpa-memory-cpu.yml,autoscaling/v1,4,2,0,2,0,1,1,0,0,0,0,0,0,1,1,0,0,Basic
-ramakrishna2709,DevOpsTraining,Project/Apps-with-Kuberntes/nodepipeline/kube/hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
+ramakrishna2709,DevOpsTraining,Project/Apps-with-Kuberntes/apipipeline/kube/hpa-memory-cpu.yml,autoscaling/v1,3,2,0,1,0,1,1,0,0,0,0,0,0,1,0,0,0,Basic
+ramakrishna2709,DevOpsTraining,Project/Apps-with-Kuberntes/nodepipeline/kube/hpa.yml,autoscaling/v1,2,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,Minimal
 ramanujds,devops-kubernetes-forvia,day-1/kubernetes-yamls/part-inventory-hpa.yml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 ramanujds,devops-kubernetes-forvia,day-4/adv-kubernetes/ingress/ingress-azure/apps/part-inventory-hpa.yml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 ramchaik,aether,k8s/launchpad.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -8144,7 +8144,7 @@ rh-waterford-et,ac3_astroapp,astroapp/application/deployments/hpa.yaml,autoscali
 rhenanfaria1,test,kubernetes-hpa/hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 rheoul4abhay,Kubernetes-Hands-On,Projects/04 django-notes-app/kubernetes/hpa.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 rheoul4abhay,Kubernetes-Hands-On,Projects/05 full-stack_chatApp/k8s/hpa.yml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
-rhthsa,openshift-demo,manifests/backend-cpu-hpa.yaml,autoscaling/v1,7,0,4,3,0,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
+rhthsa,openshift-demo,manifests/backend-cpu-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 rhthsa,openshift-demo,manifests/todo-kustomize/overlays/prod/todo-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 ricable,ultimate-ai-agent,sources/ricable/agentdb/k8s/resource-limits/resource-quotas.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 ricable,ultimate-ai-agent,sources/ricable/ericsson-ran-automation-agentdb/k8s/resource-limits/resource-quotas.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
@@ -8222,7 +8222,7 @@ rohanvinaik,PoT_Experiments,deploy/kubernetes/pot-deployment.yaml,autoscaling/v2
 rohanvinaik,REV,k8s/hpa.yaml,autoscaling/v2,13,5,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,Highly Rich
 rohaquinlop,vecthon_db,kubernetes/vecthon-deployment.yaml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 rohitg00,real-time-collaboration-whiteboard,kubernetes/monitoring.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-rolarblaze,app-project,kubernetes/production/hpa/hpa.yaml,autoscaling/v2,7,2,4,1,1,1,0,0,0,1,1,1,1,0,1,0,0,Moderate
+rolarblaze,app-project,kubernetes/production/hpa/hpa.yaml,autoscaling/v2,8,2,4,2,1,1,0,0,0,1,1,1,1,1,1,0,0,Moderate
 romanchaa997,civic-digital-infrastructure-platform,autonomous-system/04-kubernetes-deployment.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 romankovsv,mlops_full_pipeline,k8s/seldon/wine-deployment.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 rommelsinkam,espresso-shop-project,.vscode-server/data/User/History/65a971b5/knjd.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
@@ -8766,7 +8766,7 @@ srinandan,sample-apps,kubernetes-manifests/inventory.yaml,autoscaling/v2,4,1,0,3
 srinandan,sample-apps,orders-gql/orders-gql.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 srinivas-velishetti,meeting-room-booking-scaffold,infra/k8s/hpa.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
 sriprasad123,observe_MS,HPA.yaml,autoscaling/v2beta2,9,3,4,2,1,1,1,0,0,1,1,1,1,1,1,0,0,Rich
-sriraju12,CKA,CKA_Practice.yaml,autoscaling/v2,10,5,1,4,1,1,1,1,1,0,0,1,0,1,1,1,1,Rich
+sriraju12,CKA,CKA_Practice.yaml,autoscaling/v2,11,5,2,4,1,1,1,1,1,1,0,1,0,1,1,1,1,Rich
 sriramarji,usecase-eks-ec2-fargate,k8s-files/hpa/hpa-backend-deployment.yml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 sriramarji,usecase-eks-ec2-fargate,k8s-files/hpa/hpa-frontend-deployment.yml,autoscaling/v2,6,3,0,3,1,1,1,0,0,0,0,0,0,1,1,1,0,Moderate
 sriramulasrinath,frontend,helm/hpa.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -8954,7 +8954,7 @@ sujalsune92,SAR,k8s/overlays/staging/patch-replicas.yaml,autoscaling/v2,3,1,0,2,
 sujithrpillai,vehicleapp,kind/HPA/hpa.yaml,autoscaling/v2,10,3,4,3,1,0,1,1,0,1,1,1,1,1,1,1,0,Rich
 sujithsagar,Capstone,eks/hpa-node-app.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 sukumarduvvuru,CKAD,nginx-hpa.yml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-sult2007,parkshare_ru_part1,k8s/hpa.yaml,autoscaling/v2,7,2,1,4,1,1,0,0,0,0,0,1,0,1,1,1,1,Moderate
+sult2007,parkshare_ru_part1,k8s/hpa.yaml,autoscaling/v2,8,2,2,4,1,1,0,0,0,1,0,1,0,1,1,1,1,Moderate
 summved,log-generator,k8s/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 sundararajanr,hpa,horizontalpodscaler.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 suneel-kms123,hms,deploy/hpa.yml,autoscaling/v2,5,2,0,3,1,1,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -8965,7 +8965,7 @@ sunilgadhe,k8s-microservices-deployment-framework,kubernetes/frontend/hpa.yaml,a
 sunilkumarvalmiki,learning,k8s/base/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 sunilsmail,AI-chatbot,k8s/chat-service.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 sunilsmail,AI-chatbot,k8s/order-service.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-sunkken,devops_kubernetes,examples/gke-part/cpu-shredder/horizontalpodautoscaler.yaml,autoscaling/v1,5,0,2,3,0,0,0,0,0,1,0,1,0,1,1,1,0,Basic
+sunkken,devops_kubernetes,examples/gke-part/cpu-shredder/horizontalpodautoscaler.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 sunny567s35,Mthree-training-materials,k8s-master-app/k8s/monitoring/hpa.yaml,autoscaling/v2,10,3,4,3,1,1,1,0,0,1,1,1,1,1,1,1,0,Rich
 sunnychhabra85,ai-expense-tracker-backend,infrastructure/k8s/processing-service/all.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 sunnychhabra85,ai-finance-service,infrastructure/k8s/auth-service/deployment.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
@@ -9044,10 +9044,10 @@ tanvirhasan2019,cloud-automation,kubernetes/wordpress-mysql/lab-02/wordpress-hpa
 tao011110,mini-kubernetes,presentation/autoscaler/new_version/autoscaler_mem.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 taotriad,cluster-management-toolkit,views/HorizontalPodAutoscaler.autoscaling.yaml,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Minimal
 taozhenhuanx,k8s-yaml,HPA/hpa-mem.yaml,autoscaling/v2beta1,4,2,0,2,1,0,1,0,0,0,0,0,0,1,1,0,0,Basic
-tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/manifests/sec09/resources/hpa-template.yaml,autoscaling/v2,9,3,2,4,1,1,1,0,0,1,0,1,0,1,1,1,1,Rich
-tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/resources/Github-kubernetes-course/sec09-auto-scale/resources/hpa-template.yaml,autoscaling/v2,9,3,2,4,1,1,1,0,0,1,0,1,0,1,1,1,1,Rich
+tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/manifests/sec09/resources/hpa-template.yaml,autoscaling/v2,8,3,2,3,1,1,1,0,0,1,0,1,0,1,0,1,1,Moderate
+tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/resources/Github-kubernetes-course/sec09-auto-scale/resources/hpa-template.yaml,autoscaling/v2,8,3,2,3,1,1,1,0,0,1,0,1,0,1,0,1,1,Moderate
 tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/resources/Github-kubernetes-course/sec11-assignment/08-hpa.yaml,autoscaling/v2,7,2,2,3,1,1,0,0,0,1,0,1,0,1,1,1,0,Moderate
-tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/resources/sec11-hpa-04-metrics-server-install/hpa-template.yaml,autoscaling/v2,9,3,2,4,1,1,1,0,0,1,0,1,0,1,1,1,1,Rich
+tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/resources/sec11-hpa-04-metrics-server-install/hpa-template.yaml,autoscaling/v2,8,3,2,3,1,1,1,0,0,1,0,1,0,1,0,1,1,Moderate
 tarun1219,infraagent,examples/example_output_failed.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 tasb,cloud-native-training,kubernetes/06-hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 tasb,k8s-basic2advanced-training,demos/session06/hpa/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -9132,7 +9132,7 @@ thienma1258,thienma1258-backend,kubernetes/master.yaml,autoscaling/v2beta1,3,1,0
 thinc-org,rnkm63-frontend,k8s.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 thinkerwolf,jx3-minikube,config-root/namespaces/tekton-pipelines/tekton-pipeline/tekton-pipelines-webhook-horizontalpodautoscaler.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 thisisniagahub,GANGCLAWCITY,config/k8s/platform.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
-thitruongsicom,ci-template,nginx.k8s.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
+thitruongsicom,ci-template,nginx.k8s.yaml,autoscaling/v2beta1,2,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,Minimal
 thomaszhuo,gkubernetesengine_helloweb,hello-app/manifests/helloweb-hpa.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 thuanthentran,gitops-for-microservices-demo,currencyservice/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 thuanthentran,gitops-for-microservices-demo,paymentservice/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
@@ -9410,11 +9410,11 @@ vinodkumarpeddi,Gitops-repo,base/hpa.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0
 vinsac,MyNodeOne,manifests/examples/fullstack-app.yaml,autoscaling/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 vinsguru,kubernetes-course,sec09-auto-scale/03-hpa.yaml,autoscaling/v2,6,1,2,3,1,0,0,0,0,1,0,1,0,1,1,1,0,Moderate
 vinsguru,kubernetes-course,sec11-assignment/08-hpa.yaml,autoscaling/v2,7,2,2,3,1,1,0,0,0,1,0,1,0,1,1,1,0,Moderate
-vintu2001,TensorFleet,kubernetes/service.yaml,autoscaling.k8s.io/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
+vintu2001,TensorFleet,kubernetes/service.yaml,autoscaling.k8s.io/v2,7,3,0,4,1,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 vintu2001,dsvc-cluster,k8s/hpa.yaml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 vipulshetty,Ecoearn,k8s/base/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 virtengine,virtengine,deploy/kubernetes/base/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
-virtualmo,rp2-epif,TESTING_DATA/yaml_configurable/epi-bf-hpa.yaml,autoscaling/v2beta2,5,2,0,3,1,0,1,0,0,0,0,0,0,1,1,1,0,Basic
+virtualmo,rp2-epif,TESTING_DATA/yaml_configurable/epi-bf-hpa.yaml,autoscaling/v2beta2,4,2,0,2,1,0,1,0,0,0,0,0,0,1,0,1,0,Basic
 virtualmo,rp2-epif,TESTING_DATA/yaml_generated/epi-proxy-custom-metrics-scaler.yaml,autoscaling/v2beta1,4,2,0,2,1,0,0,1,0,0,0,0,0,1,1,0,0,Basic
 vishal-singh-sarver,Kubernetes,day-4-horizonatl-scaling/hpa.yml,autoscaling/v2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 vishalchandra7,travelbooking-ms,kubernetes/dev/08-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
@@ -9551,9 +9551,9 @@ wnii22choi,TeamProject-2-HUPA,Yaml/tomcat-main.yaml,autoscaling/v1,3,0,0,3,0,0,0
 wolwerr,fiap,Kubernetes/HPA/tech-app-autoscaling.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 wonderland,sock-shop-demo,deploy/kubernetes/autoscaling/payment-hsc.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 wonjong9504,project1,was-hpa.yaml,autoscaling/v1,3,0,0,3,0,0,0,0,0,0,0,0,0,1,1,1,0,Basic
-woolrab6,Publicpi,kubernetes/config/app.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
-woolrab6,sturdy-bassoon,kubernetes/config/app.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
-woolrab6,upgraded-pi,kubernetes/config/app.yaml,autoscaling/v2beta1,5,3,0,2,1,1,1,0,0,0,0,0,0,1,1,0,0,Basic
+woolrab6,Publicpi,kubernetes/config/app.yaml,autoscaling/v2beta1,4,3,0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,Basic
+woolrab6,sturdy-bassoon,kubernetes/config/app.yaml,autoscaling/v2beta1,4,3,0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,Basic
+woolrab6,upgraded-pi,kubernetes/config/app.yaml,autoscaling/v2beta1,4,3,0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,Basic
 worldluoji,containerLearning,k8s/k8s-pod-demo/pod autoscaling/hpa/hpav2.yaml,autoscaling/v2beta2,4,1,0,3,1,0,0,0,0,0,0,0,0,1,1,1,0,Basic
 worldwidepaniel,masters-thesis,infra/k3s/overlays/kafka/user-service.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
 worldwidepaniel,masters-thesis,infra/k3s/overlays/rest/order-service.yaml,autoscaling/v2,8,1,4,3,1,0,0,0,0,1,1,1,1,1,1,1,0,Moderate
@@ -9657,7 +9657,7 @@ yethikrishna,forge,infrastructure/k8s/hpa/api-hpa.yaml,autoscaling/v2,13,5,4,4,1
 yeyus,msft-openhack-sf,pod-autoscaling.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic
 yfaruqe922,raptasgrc,kubernetes/ml-engine-deployment.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
 yhafez,shroud,kubernetes/base/api/hpa.yaml,autoscaling/v2,11,3,4,4,1,1,1,0,0,1,1,1,1,1,1,1,1,Rich
-yhsomani,startup,k8s/multi-region.yaml,v1,10,2,4,4,0,1,1,0,0,1,1,1,1,1,1,1,1,Rich
+yhsomani,startup,k8s/multi-region.yaml,v1,6,2,0,4,0,1,1,0,0,0,0,0,0,1,1,1,1,Moderate
 yicristi,dsp-scaling-k8s,sb_custom/hpa-cpu-only.yaml,autoscaling/v2,10,3,4,3,1,0,1,1,0,1,1,1,1,1,1,1,0,Rich
 yicristi,dsp-scaling-k8s,sb_custom/hpa-custom.yaml,autoscaling/v2,12,4,4,4,1,1,1,1,0,1,1,1,1,1,1,1,1,Highly Rich
 yinweiliaojie08,huluanchi,kubernetes/elk/logstash.yaml,autoscaling/v2beta1,3,1,0,2,1,0,0,0,0,0,0,0,0,1,1,0,0,Basic

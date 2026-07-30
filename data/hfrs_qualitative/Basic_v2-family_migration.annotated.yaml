@@ -1,0 +1,114 @@
+# HFRS annotation  |  4/13  [Basic]
+# Source     : https://github.com/megaraj-p/java-blog-microservices/blob/HEAD/k8s/user-service/deployment.yml
+# Repository : github.com/megaraj-p/java-blog-microservices
+# File       : k8s/user-service/deployment.yml
+#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)
+#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
+# ----------------------------------------------------------
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-service-config
+  namespace: enterprise-blog
+data:
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/users_db"
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://eureka-client:eureka-secret@service-discovery:8761/eureka/"
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  REDIS_HOST: "redis"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: user-service-secret
+  namespace: enterprise-blog
+type: Opaque
+stringData:
+  SPRING_DATASOURCE_USERNAME: blog_user
+  SPRING_DATASOURCE_PASSWORD: blog_secret
+  JWT_SECRET: "change-this-to-a-very-long-random-secret-key-in-production-minimum-256-bits"
+---
+apiVersion: apps/v1  # SR1=+1 (apps/v1)
+kind: Deployment
+metadata:
+  name: user-service
+  namespace: enterprise-blog
+  labels:
+    app: user-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: user-service
+  template:
+    metadata:
+      labels:
+        app: user-service
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/actuator/prometheus"
+        prometheus.io/port: "8081"
+    spec:
+      containers:
+        - name: user-service
+          image: ghcr.io/your-org/user-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8081
+          envFrom:
+            - configMapRef:
+                name: user-service-config
+            - secretRef:
+                name: user-service-secret
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "768Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
+            initialDelaySeconds: 40
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
+            initialDelaySeconds: 80
+            periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: enterprise-blog
+spec:
+  selector:
+    app: user-service
+  ports:
+    - port: 8081
+      targetPort: 8081
+---
+apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
+kind: HorizontalPodAutoscaler
+metadata:
+  name: user-service-hpa
+  namespace: enterprise-blog
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: user-service
+  minReplicas: 2  # AR1=+1
+  maxReplicas: 6  # AR2=+1
+  metrics:  # 1 metric(s)
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 70  # AR3=+1 (averageUtilization=70)

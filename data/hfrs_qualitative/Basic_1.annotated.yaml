@@ -1,0 +1,26 @@
+# HFRS annotation  |  4/13  [Basic]
+# Source     : https://github.com/dckkk/ecommerce-infra/blob/HEAD/helm/order-hpa.yaml
+# Repository : github.com/dckkk/ecommerce-infra
+# File       : helm/order-hpa.yaml
+#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)
+#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ecommerce-order-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: ecommerce-order
+  minReplicas: 2  # AR1=+1
+  maxReplicas: 4  # AR2=+1
+  metrics:  # 1 metric(s)
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 50  # AR3=+1 (averageUtilization=50)
