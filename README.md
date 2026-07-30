@@ -6,8 +6,6 @@ The reproducible analysis uses a frozen corpus with a reference timestamp of **2
 
 The package includes the HPA Feature Richness Score (HFRS), five configuration archetypes, six configuration smells (S1–S6), maintenance analyses, sensitivity subsets, and the timestamp-validated Phase 6 co-evolution sample.
 
-**Archived artifact:** <https://doi.org/10.5281/zenodo.21422468>
-
 ## Repository structure
 
 | Path | Description |
@@ -175,15 +173,4 @@ The study uses public GitHub metadata and configuration fields. The derived data
 
 Each source repository remains under its own license. Anyone redistributing original manifest content should review the corresponding repository license.
 
-## Citation
-
-```bibtex
-@misc{rodrigues2026hpa,
-  author    = {Rodrigues, Thiago Serafim and Ribeiro J{\'u}nior, Humberto F. and Mendon{\c{c}}a, Nabor das Chagas},
-  title     = {Horizontal Pod Autoscaler Configuration and Maintenance Study},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.21422468},
-  url       = {https://doi.org/10.5281/zenodo.21422468}
-}
 ```
