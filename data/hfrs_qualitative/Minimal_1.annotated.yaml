@@ -1,6 +1,6 @@
 # HFRS annotation  |  0/13  [Minimal]
-# Source     : https://github.com/stuartwdouglasmidstream/github--fabric8io--kubernetes-client/blob/HEAD/platforms/karaf/itests/src/test/resources/deserializer_test.yaml
-# Repository : github.com/stuartwdouglasmidstream/github--fabric8io--kubernetes-client
+# Source     : https://github.com/Mercor-Projects/ahiremathh-Bugtesting11/blob/HEAD/platforms/karaf/itests/src/test/resources/deserializer_test.yaml
+# Repository : github.com/Mercor-Projects/ahiremathh-Bugtesting11
 # File       : platforms/karaf/itests/src/test/resources/deserializer_test.yaml
 #   SR = 0/5  (SR1=0 SR2=0 SR3=0 SR4=0 SR5=0)
 #   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)

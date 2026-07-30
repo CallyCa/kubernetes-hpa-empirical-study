@@ -1,17 +1,26 @@
-# HFRS annotation  |  0/13  [Minimal]
-# Source     : https://github.com/kprakashbehera/upgrad-capstone-project/blob/HEAD/upg-loadme-manifests/upg-loadme-hpa.yaml
-# Repository : github.com/kprakashbehera/upgrad-capstone-project
-# File       : upg-loadme-manifests/upg-loadme-hpa.yaml
-#   SR = 0/5  (SR1=0 SR2=0 SR3=0 SR4=0 SR5=0)
+# HFRS annotation  |  1/13  [Minimal]
+# Source     : https://github.com/hanselblack/containerworkshop/blob/HEAD/workshop03/bggscale.yml
+# Repository : github.com/hanselblack/containerworkshop
+# File       : workshop03/bggscale.yml
+#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)
 #   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
 #   AR = 0/4  (AR1=0 AR2=0 AR3=0 AR4=0)
 # ----------------------------------------------------------
----
-apiVersion: autoscaling/v1  # SR1=0 (v1: no spec.metrics[])
+apiVersion: autoscaling/v2beta2  # SR1=+1 (autoscaling/v2beta2)
 kind: HorizontalPodAutoscaler
 metadata:
-  name: upg-loadme
-  namespace: demo
-spec:
-  # Add hpa spec as per requirement
-  # Refer: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#creating-the-autoscaler-declaratively
+  name: bggappv1-hpa
+sepcs:
+  minReplicas: 1
+  maxReplicas: 4
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: bggappv1-deploy
+  metrics:  # 0 metric(s)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 50

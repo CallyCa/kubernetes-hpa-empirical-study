@@ -1,47 +1,134 @@
 # HFRS annotation  |  7/13  [Moderate]
-# Source     : https://github.com/tuaregsand/sand_framework/blob/HEAD/scripts/deploy/kubernetes/hpa.yml
-# Repository : github.com/tuaregsand/sand_framework
-# File       : scripts/deploy/kubernetes/hpa.yml
+# Source     : https://github.com/udaykiran4383/chronos-job-scheduler/blob/HEAD/deploy/k8s/scheduler-deployment.yaml
+# Repository : github.com/udaykiran4383/chronos-job-scheduler
+# File       : deploy/k8s/scheduler-deployment.yaml
 #   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)
 #   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
 #   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)
 # ----------------------------------------------------------
-apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
-kind: HorizontalPodAutoscaler
+apiVersion: v1
+kind: ConfigMap
 metadata:
-  name: api-hpa
+  name: chronos-config
+  namespace: chronos
+data:
+  LOG_LEVEL: "info"
+
+---
+apiVersion: apps/v1  # SR1=+1 (apps/v1)
+kind: Deployment
+metadata:
+  name: chronos-scheduler
+  namespace: chronos
+  labels:
+    app: chronos-scheduler
 spec:
-  scaleTargetRef:
-    apiVersion: apps/v1  # SR1=+1 (apps/v1)
-    kind: Deployment
-    name: api-gateway
-  minReplicas: 2  # AR1=+1
-  maxReplicas: 10  # AR2=+1
-  metrics:  # 2 metric(s)  SR2=+1
-  - type: Resource  # metric #1: Resource
-    resource:
-      name: cpu  # CPU metric
-      target:
-        type: Utilization
-        averageUtilization: 70  # AR3=+1 (averageUtilization=70)
-  - type: Resource  # metric #2: Resource
-    resource:
-      name: memory  # SR3=+1 (non-CPU: memory)
-      target:
-        type: Utilization
-        averageUtilization: 80  # AR3=+1 (averageUtilization=80)
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: chronos-scheduler
+  template:
+    metadata:
+      labels:
+        app: chronos-scheduler
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3000"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: chronos
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: scheduler
+        image: chronos-scheduler:latest
+        imagePullPolicy: Never
+        ports:
+        - name: http
+          containerPort: 3000
+          protocol: TCP
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: PORT
+          value: "3000"
+        - name: ETCD_HOSTS
+          value: "etcd-service.chronos.svc.cluster.local:2379"
+        - name: KAFKA_BROKERS
+          value: "kafka-service.chronos.svc.cluster.local:9092"
+        - name: REDIS_URL
+          value: "redis://redis-service.chronos.svc.cluster.local:6379"
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: chronos-config
+              key: LOG_LEVEL
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chronos-scheduler-service
+  namespace: chronos
+  labels:
+    app: chronos-scheduler
+spec:
+  type: ClusterIP
+  selector:
+    app: chronos-scheduler
+  ports:
+  - name: http
+    port: 3000
+    targetPort: 3000
+    protocol: TCP
+
 ---
 apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
 kind: HorizontalPodAutoscaler
 metadata:
-  name: worker-hpa
+  name: chronos-scheduler-hpa
+  namespace: chronos
 spec:
   scaleTargetRef:
     apiVersion: apps/v1  # SR1=+1 (apps/v1)
     kind: Deployment
-    name: web3-worker
-  minReplicas: 1  # AR1=+1
-  maxReplicas: 5  # AR2=+1
+    name: chronos-scheduler
+  minReplicas: 3  # AR1=+1
+  maxReplicas: 10  # AR2=+1
   metrics:  # 2 metric(s)  SR2=+1
   - type: Resource  # metric #1: Resource
     resource:

@@ -1,72 +1,210 @@
 # HFRS annotation  |  11/13  [Rich]
-# Source     : https://github.com/danalderslade/FinCEN_SAR/blob/HEAD/k8s/hpa.yml
-# Repository : github.com/danalderslade/FinCEN_SAR
-# File       : k8s/hpa.yml
+# Source     : https://github.com/nithinmohantk/dotnet-azure-ai-powered-code-review-assistant-poc-adventure/blob/HEAD/k8s/api-deployment.yaml
+# Repository : github.com/nithinmohantk/dotnet-azure-ai-powered-code-review-assistant-poc-adventure
+# File       : k8s/api-deployment.yaml
 #   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)
 #   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)
 #   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)
 # ----------------------------------------------------------
-apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
-kind: HorizontalPodAutoscaler
+apiVersion: apps/v1  # SR1=+1 (apps/v1)
+kind: Deployment
 metadata:
-  name: sar-api-hpa
-  namespace: fincen-sar
+  name: codereview-api
+  namespace: codereview
   labels:
-    app.kubernetes.io/name: sar-api
-    app.kubernetes.io/part-of: fincen-sar
+    app: codereview-api
+    version: v1
 spec:
-  scaleTargetRef:
-    apiVersion: apps/v1  # SR1=+1 (apps/v1)
-    kind: Deployment
-    name: sar-api
-  minReplicas: 2  # AR1=+1
-  maxReplicas: 8  # AR2=+1
-  metrics:  # 2 metric(s)  SR2=+1
-    - type: Resource  # metric #1: Resource
-      resource:
-        name: cpu  # CPU metric
-        target:
-          type: Utilization
-          averageUtilization: 70  # AR3=+1 (averageUtilization=70)
-    - type: Resource  # metric #2: Resource
-      resource:
-        name: memory  # SR3=+1 (non-CPU: memory)
-        target:
-          type: Utilization
-          averageUtilization: 80  # AR3=+1 (averageUtilization=80)
-  behavior:  # CR1=+1
-    scaleUp:  # CR2=+1
-      stabilizationWindowSeconds: 60
-      policies:
-        - type: Pods  # metric #3: Pods
-          value: 2
-          periodSeconds: 60
-    scaleDown:  # CR3=+1
-      stabilizationWindowSeconds: 300
-      policies:
-        - type: Pods  # metric #4: Pods
-          value: 1
-          periodSeconds: 120
+  replicas: 3
+  selector:
+    matchLabels:
+      app: codereview-api
+  template:
+    metadata:
+      labels:
+        app: codereview-api
+        version: v1
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      containers:
+      - name: api
+        image: codereview.azurecr.io/codereview-api:latest
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 8081
+          name: https
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Production"
+        - name: ASPNETCORE_URLS
+          value: "http://+:8080"
+        - name: ConnectionStrings__DefaultConnection
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: sql-connection-string
+        - name: Redis__ConnectionString
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: redis-connection-string
+        - name: EventBus__ConnectionString
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: service-bus-connection-string
+        - name: AzureOpenAI__Endpoint
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: azure-openai-endpoint
+        - name: AzureOpenAI__Key
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: azure-openai-key
+        - name: AzureOpenAI__DeploymentName
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: azure-openai-deployment-name
+        - name: GitHub__Token
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: github-token
+        - name: AzureAd__TenantId
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: app-tenant-id
+        - name: AzureAd__ClientId
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: app-client-id
+        - name: AzureAd__ClientSecret
+          valueFrom:
+            secretKeyRef:
+              name: codereview-secrets
+              key: app-client-secret
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1001
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+      securityContext:
+        fsGroup: 1001
+      imagePullSecrets:
+      - name: acr-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: codereview-api-service
+  namespace: codereview
+  labels:
+    app: codereview-api
+spec:
+  selector:
+    app: codereview-api
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+  - name: https
+    port: 443
+    targetPort: 8081
+    protocol: TCP
+  type: ClusterIP
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: codereview-api
+  namespace: codereview
+---
+apiVersion: policy/v1  # SR1=+1 (policy/v1)
+kind: PodDisruptionBudget
+metadata:
+  name: codereview-api-pdb
+  namespace: codereview
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: codereview-api
 ---
 apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
 kind: HorizontalPodAutoscaler
 metadata:
-  name: sar-web-hpa
-  namespace: fincen-sar
-  labels:
-    app.kubernetes.io/name: sar-web
-    app.kubernetes.io/part-of: fincen-sar
+  name: codereview-api-hpa
+  namespace: codereview
 spec:
   scaleTargetRef:
     apiVersion: apps/v1  # SR1=+1 (apps/v1)
     kind: Deployment
-    name: sar-web
-  minReplicas: 2  # AR1=+1
-  maxReplicas: 6  # AR2=+1
+    name: codereview-api
+  minReplicas: 3  # AR1=+1
+  maxReplicas: 10  # AR2=+1
   metrics:  # 2 metric(s)  SR2=+1
-    - type: Resource  # metric #1: Resource
-      resource:
-        name: cpu  # CPU metric
-        target:
-          type: Utilization
-          averageUtilization: 70  # AR3=+1 (averageUtilization=70)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 70  # AR3=+1 (averageUtilization=70)
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  # SR3=+1 (non-CPU: memory)
+      target:
+        type: Utilization
+        averageUtilization: 80  # AR3=+1 (averageUtilization=80)
+  behavior:  # CR1=+1
+    scaleDown:  # CR3=+1
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent  # metric #3: Percent
+        value: 10
+        periodSeconds: 60
+    scaleUp:  # CR2=+1
+      stabilizationWindowSeconds: 0
+      policies:
+      - type: Percent  # metric #4: Percent
+        value: 100
+        periodSeconds: 15
+      - type: Pods  # metric #5: Pods
+        value: 4
+        periodSeconds: 15
+      selectPolicy: Max

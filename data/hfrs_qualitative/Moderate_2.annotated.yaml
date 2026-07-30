@@ -1,32 +1,155 @@
-# HFRS annotation  |  7/13  [Moderate]
-# Source     : https://github.com/utsab818/kubesimplify-devops-project/blob/HEAD/deploy/hpa.yaml
-# Repository : github.com/utsab818/kubesimplify-devops-project
-# File       : deploy/hpa.yaml
+# HFRS annotation  |  6/13  [Moderate]
+# Source     : https://github.com/Yassine-Rejeb/fssp/blob/HEAD/k8s_manifests/kube-manager.yaml
+# Repository : github.com/Yassine-Rejeb/fssp
+# File       : k8s_manifests/kube-manager.yaml
 #   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)
 #   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
-#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
 # ----------------------------------------------------------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manager-service-account
+  namespace: default
+automountServiceAccountToken: true
+
+---
+apiVersion: v1
+kind: Secret
+type: kubernetes.io/service-account-token
+metadata:
+  name: manager-service-account-token
+  annotations:
+    kubernetes.io/service-account.name: manager-service-account
+
+---
+apiVersion: rbac.authorization.k8s.io/v1  # SR1=+1 (rbac.authorization.k8s.io/v1)
+kind: Role
+metadata:
+  name: manager-rbac
+  namespace: default
+rules:
+# Allow the service account to create and manage Volumes , and mount them to the pods of the deployment 'django-deployment'
+- apiGroups: [""]
+  resources: ["persistentvolumes", "persistentvolumeclaims"]
+  verbs: ["create", "delete", "get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["pods/exec", "pods"]
+  verbs: ["create", "get", "list", "watch", "update", "patch", "delete"]
+- apiGroups: [""]
+  resources: ["svc"]
+  verbs: ["get", "list", "watch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1  # SR1=+1 (rbac.authorization.k8s.io/v1)
+kind: RoleBinding
+metadata:
+  name: manager-role-binding
+  namespace: default
+subjects:
+- kind: ServiceAccount
+  name: manager-service-account
+  namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: manager-rbac
+
+---
+# Add specific ClusterRole and ClusterRoleBinding
+# for the PersistentVolume and PersistentVolumeClaim
+
+apiVersion: rbac.authorization.k8s.io/v1  # SR1=+1 (rbac.authorization.k8s.io/v1)
+kind: ClusterRole
+metadata:
+  name: manager-cluster-role
+rules:
+- apiGroups: [""]
+  resources: ["persistentvolumes", "persistentvolumeclaims"]
+  verbs: ["create", "delete", "get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1  # SR1=+1 (rbac.authorization.k8s.io/v1)
+kind: ClusterRoleBinding
+metadata:
+  name: manager-cluster-role-binding
+subjects:
+- kind: ServiceAccount
+  name: manager-service-account
+  namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: manager-cluster-role
+
+---
+# Deployment for kube manager
+apiVersion: apps/v1  # SR1=+1 (apps/v1)
+kind: Deployment
+metadata:
+  name: kube-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kube-manager
+  template:
+    metadata:
+      labels:
+        app: kube-manager
+    spec:
+      serviceAccountName: manager-service-account
+      automountServiceAccountToken: true
+      containers:
+      - name: kube-manager
+        image: elyass359/fssp_kube_manager:v1.6-arm
+        imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "100Mi"
+          limits:
+            cpu: "300m"
+            memory: "300Mi"
+        ports:
+        - containerPort: 1999
+
+---
+# Service for kube manager
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-manager
+spec:
+  selector:
+    app: kube-manager
+  ports:
+    - protocol: TCP
+      port: 1999
+      targetPort: 1999
+      nodePort: 31999
+  type: NodePort
+---
 apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
 kind: HorizontalPodAutoscaler
 metadata:
-  name: my-app-hpa
+  name: kube-manager-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1  # SR1=+1 (apps/v1)
     kind: Deployment
-    name: my-app
+    name: kube-manager
   minReplicas: 1  # AR1=+1
-  maxReplicas: 10  # AR2=+1
+  maxReplicas: 5  # AR2=+1
   metrics:  # 2 metric(s)  SR2=+1
   - type: Resource  # metric #1: Resource
     resource:
       name: cpu  # CPU metric
       target:
         type: Utilization
-        averageUtilization: 20  # AR3=+1 (averageUtilization=20)
+        averageUtilization: 90  # AR3=+1 (averageUtilization=90)
   - type: Resource  # metric #2: Resource
     resource:
       name: memory  # SR3=+1 (non-CPU: memory)
       target:
-        type: AverageValue
-        averageValue: 350Mi  # AR3=+1 (averageValue=350Mi)
+        type: Utilization
+        averageUtilization: 90  # AR3=+1 (averageUtilization=90)

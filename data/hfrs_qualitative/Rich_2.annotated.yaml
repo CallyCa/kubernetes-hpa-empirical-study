@@ -1,7 +1,7 @@
 # HFRS annotation  |  11/13  [Rich]
-# Source     : https://github.com/S1D007/Web-Sockets-EX/blob/HEAD/k8s/06-hpa.yaml
-# Repository : github.com/S1D007/Web-Sockets-EX
-# File       : k8s/06-hpa.yaml
+# Source     : https://github.com/UOndro/hpa-sync-test/blob/HEAD/argocd/hpa.yaml
+# Repository : github.com/UOndro/hpa-sync-test
+# File       : argocd/hpa.yaml
 #   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)
 #   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)
 #   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)
@@ -9,15 +9,18 @@
 apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
 kind: HorizontalPodAutoscaler
 metadata:
-  name: websocket-app-hpa
-  namespace: websocket-app
+  name: example-app-hpa
+  namespace: default
+  labels:
+    app: example-app
+    managed-by: argocd
 spec:
   scaleTargetRef:
     apiVersion: apps/v1  # SR1=+1 (apps/v1)
     kind: Deployment
-    name: websocket-app
-  minReplicas: 3  # AR1=+1
-  maxReplicas: 20  # AR2=+1
+    name: example-app
+  minReplicas: 2  # AR1=+1
+  maxReplicas: 10  # AR2=+1
   metrics:  # 2 metric(s)  SR2=+1
   - type: Resource  # metric #1: Resource
     resource:
@@ -32,15 +35,23 @@ spec:
         type: Utilization
         averageUtilization: 80  # AR3=+1 (averageUtilization=80)
   behavior:  # CR1=+1
-    scaleUp:  # CR2=+1
-      stabilizationWindowSeconds: 60
-      policies:
-      - type: Percent  # metric #3: Percent
-        value: 50
-        periodSeconds: 30
     scaleDown:  # CR3=+1
       stabilizationWindowSeconds: 300
       policies:
-      - type: Percent  # metric #4: Percent
-        value: 20
+      - type: Percent  # metric #3: Percent
+        value: 10
         periodSeconds: 60
+      - type: Pods  # metric #4: Pods
+        value: 2
+        periodSeconds: 60
+      selectPolicy: Min
+    scaleUp:  # CR2=+1
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Percent  # metric #5: Percent
+        value: 50
+        periodSeconds: 60
+      - type: Pods  # metric #6: Pods
+        value: 4
+        periodSeconds: 60
+      selectPolicy: Max

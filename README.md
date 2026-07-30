@@ -12,7 +12,7 @@ The package includes the HPA Feature Richness Score (HFRS), five configuration a
 
 | Path | Description |
 | --- | --- |
-| `1_mine_hpa_empircal_study.ipynb` | Documents the mining pipeline and, in frozen mode, rebuilds the corrected derived datasets without querying GitHub. |
+| `1_mine_hpa_empirical_study.ipynb` | Documents the mining pipeline and, in frozen mode, rebuilds the corrected derived datasets without querying GitHub. |
 | `notebook2/2_1_classify_hpa.ipynb` | API-version, temporal, and field-adoption analyses. |
 | `notebook2/2_2_classify_hpa.ipynb` | Metric types, targets, combinations, and behavior-policy analyses. |
 | `notebook2/2_3_classify_hpa.ipynb` | Corrected HFRS, richness classes, archetypes, bootstrap intervals, and YAML recomputation check. |
