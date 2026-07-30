@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>HFRS Qualitative Analysis — manifest inspection</title>
+<style>
+body{font-family:'Helvetica Neue',Arial,sans-serif;margin:0;padding:24px;
+     background:#f5f6fa;color:#222;}
+h1{font-size:1.3em;margin-bottom:4px;}
+h2{font-size:1.05em;margin:28px 0 6px;border-bottom:2px solid #3a3a8c;
+   padding-bottom:4px;color:#3a3a8c;}
+h3{font-size:.92em;margin:16px 0 4px;color:#555;}
+.card{background:#fff;border-radius:8px;padding:18px 22px;margin-bottom:20px;
+      box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.meta{font-size:.82em;color:#555;margin-bottom:10px;line-height:1.6;}
+.meta a{color:#3a3a8c;}
+.score-badge{display:inline-block;background:#3a3a8c;color:#fff;
+             border-radius:4px;padding:2px 10px;font-size:.82em;margin-right:6px;}
+.class-badge{display:inline-block;border-radius:4px;padding:2px 10px;
+             font-size:.82em;font-weight:600;}
+.Minimal{background:#d0e4f7;color:#1f3f6a;}
+.Basic{background:#fde8cb;color:#7a3e00;}
+.Moderate{background:#d4edda;color:#155724;}
+.Rich{background:#f8d7da;color:#721c24;}
+.Highly-Rich{background:#e8d5f5;color:#4a1470;}
+table{border-collapse:collapse;width:100%;font-size:.82em;margin-top:8px;}
+th{background:#3a3a8c;color:#fff;padding:5px 10px;text-align:left;}
+td{padding:4px 10px;border-bottom:1px solid #eee;}
+tr:hover td{background:#f0f0fa;}
+.active{color:#1a6b2a;font-weight:700;}
+.inactive{color:#bbb;}
+.dim-SR{color:#1f77b4;font-weight:700;}
+.dim-CR{color:#ff7f0e;font-weight:700;}
+.dim-AR{color:#2ca02c;font-weight:700;}
+pre{background:#1e1e2e;color:#cdd6f4;border-radius:6px;padding:14px 16px;
+    font-size:.78em;overflow-x:auto;line-height:1.5;white-space:pre-wrap;
+    word-break:break-word;}
+.ann-sr{color:#89b4fa;} .ann-cr{color:#fab387;} .ann-ar{color:#a6e3a1;}
+.ann-meta{color:#6c7086;}
+</style></head>
+<body>
+<h1>HFRS Qualitative Analysis — real manifest inspection (Section 31-QA)</h1>
+<p style="color:#555;font-size:.85em;">
+  Each card shows the annotated YAML of a real HPA manifest from the corpus,
+  with inline HFRS component markers (§4.4 of the paper).
+  Color coding: <span class="ann-sr">blue = SR</span>,
+  <span class="ann-cr">orange = CR</span>,
+  <span class="ann-ar">green = AR</span>.
+</p>
+<h2>Minimal  (HFRS 0-2)</h2>
+
+<div class="card">
+  <div class="meta">
+    <strong>Minimal #1</strong><br>
+    Repository: <a href="https://github.com/stuartwdouglasmidstream/github--fabric8io--kubernetes-client" target="_blank">github.com/stuartwdouglasmidstream/github--fabric8io--kubernetes-client</a><br>
+    File: <code>platforms/karaf/itests/src/test/resources/deserializer_test.yaml</code><br>
+    Source: <a href="https://github.com/stuartwdouglasmidstream/github--fabric8io--kubernetes-client/blob/HEAD/platforms/karaf/itests/src/test/resources/deserializer_test.yaml" target="_blank">github.com/stuartwdouglasmidstream/github--fabric8io--kubernetes-client/blob/HEAD/platforms/karaf/itests/src/test/resources/deserializer_test.yaml</a><br>
+    apiVersion: <code>autoscaling/v1</code>
+  </div>
+  <span class="score-badge">HFRS = 0/13</span>
+  <span class="class-badge Minimal">Minimal</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="inactive">0</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="inactive">0</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 0/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="inactive">0</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="inactive">0</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="inactive">0</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 0/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  0/13  [Minimal]</span>
+<span class="ann-meta">#   SR = 0/5  (SR1=0 SR2=0 SR3=0 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 0/4  (AR1=0 AR2=0 AR3=0 AR4=0)</span>
+# ----------------------------------------------------------
+#
+# Copyright (C) 2015 Red Hat, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#         http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+---
+kind: MutatingWebhookConfiguration
+apiVersion: admissionregistration.k8s.io/v1
+metadata:
+  name: test-mutatingwebhookconfiguration
+---
+kind: MutatingWebhookConfiguration
+apiVersion: admissionregistration.k8s.io/v1beta1
+metadata:
+  name: test-mutatingwebhookconfiguration-v1beta1
+---
+kind: CustomResourceDefinition
+apiVersion: apiextensions.k8s.io/v1
+metadata:
+  name: test-customresourcedefinition-v1
+---
+kind: CustomResourceDefinition
+apiVersion: apiextensions.k8s.io/v1beta1
+metadata:
+  name: test-customresourcedefinition-v1beta1
+---
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: test-deployment
+---
+kind: HorizontalPodAutoscaler
+apiVersion: autoscaling/v1  <span class="ann-sr">#  SR1=0 (v1: no spec.metrics[])</span>
+metadata:
+  name: test-horizontalpodautoscaler-v1
+---
+kind: HorizontalPodAutoscaler
+apiVersion: autoscaling/v2beta1
+metadata:
+  name: test-horizontalpodautoscaler-v2beta1
+---
+kind: HorizontalPodAutoscaler
+apiVersion: autoscaling/v2beta2
+metadata:
+  name: test-horizontalpodautoscaler-v2beta2
+---
+kind: CronJob
+apiVersion: batch/v1beta1
+metadata:
+  name: test-cronjob-v1beta1
+---
+kind: CertificateSigningRequest
+apiVersion: certificates.k8s.io/v1beta1
+metadata:
+  name: test-certificatesigningrequest-v1beta1
+---
+kind: Lease
+apiVersion: coordination.k8s.io/v1
+metadata:
+  name: test-lease-v1
+---
+kind: Pod
+apiVersion: v1  <span class="ann-sr">#  SR1=0 (v1: no spec.metrics[])</span>
+metadata:
+  name: test-pod
+---
+kind: EndpointSlice
+apiVersion: discovery.k8s.io/v1beta1
+metadata:
+  name: test-endpointslice-v1beta1
+---
+kind: Event
+apiVersion: events.k8s.io/v1beta1
+metadata:
+  name: test-event-v1beta1
+---
+kind: Deployment
+apiVersion: extensions/v1beta1
+metadata:
+  name: test-deployment-extensions-v1beta1
+---
+kind: NodeMetrics
+apiVersion: metrics.k8s.io/v1beta1
+metadata:
+  name: test-nodemetrics-v1beta1
+---
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: test-networkpolicy-v1
+---
+kind: PodSecurityPolicy
+apiVersion: policy/v1beta1
+metadata:
+  name: test-podsecuritypolicy-v1beta1
+---
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: test-role-v1
+---
+kind: PriorityClass
+apiVersion: scheduling.k8s.io/v1beta1
+metadata:
+  name: test-priorityclass-v1beta1
+---
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: test-storageclass-v1
+---
+kind: CSINode
+apiVersion: storage.k8s.io/v1beta1
+metadata:
+  name: test-csinode-v1beta1
+---
+#apiVersion: gateway.networking.k8s.io/v1beta1
+#kind: HTTPRoute
+#metadata:
+#  name: my-route
+#  namespace: gateway-api-example-ns2
+#spec:
+#  parentRefs:
+#    - kind: Gateway
+#      name: foo-gateway
+#      namespace: gateway-api-example-ns1
+#  rules:
+#    - backendRefs:
+#        - name: foo-svc
+#          port: 8080</pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Minimal #2</strong><br>
+    Repository: <a href="https://github.com/kprakashbehera/upgrad-capstone-project" target="_blank">github.com/kprakashbehera/upgrad-capstone-project</a><br>
+    File: <code>upg-loadme-manifests/upg-loadme-hpa.yaml</code><br>
+    Source: <a href="https://github.com/kprakashbehera/upgrad-capstone-project/blob/HEAD/upg-loadme-manifests/upg-loadme-hpa.yaml" target="_blank">github.com/kprakashbehera/upgrad-capstone-project/blob/HEAD/upg-loadme-manifests/upg-loadme-hpa.yaml</a><br>
+    apiVersion: <code>autoscaling/v1</code>
+  </div>
+  <span class="score-badge">HFRS = 0/13</span>
+  <span class="class-badge Minimal">Minimal</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="inactive">0</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="inactive">0</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 0/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="inactive">0</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="inactive">0</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="inactive">0</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 0/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  0/13  [Minimal]</span>
+<span class="ann-meta">#   SR = 0/5  (SR1=0 SR2=0 SR3=0 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 0/4  (AR1=0 AR2=0 AR3=0 AR4=0)</span>
+# ----------------------------------------------------------
+---
+apiVersion: autoscaling/v1  <span class="ann-sr">#  SR1=0 (v1: no spec.metrics[])</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: upg-loadme
+  namespace: demo
+spec:
+  # Add hpa spec as per requirement
+  # Refer: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#creating-the-autoscaler-declaratively</pre>
+</div>
+<h2>Basic  (HFRS 3-5)</h2>
+
+<div class="card">
+  <div class="meta">
+    <strong>Basic #1</strong><br>
+    Repository: <a href="https://github.com/Adan2804/demo-microservice-pdb" target="_blank">github.com/Adan2804/demo-microservice-pdb</a><br>
+    File: <code>k8s/hpa.yaml</code><br>
+    Source: <a href="https://github.com/Adan2804/demo-microservice-pdb/blob/HEAD/k8s/hpa.yaml" target="_blank">github.com/Adan2804/demo-microservice-pdb/blob/HEAD/k8s/hpa.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 4/13</span>
+  <span class="class-badge Basic">Basic</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="inactive">0</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 1/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 3/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  4/13  [Basic]</span>
+<span class="ann-meta">#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: demo-pdb-hpa
+  namespace: default
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: demo-pdb-deployment
+  minReplicas: 3  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 10  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 1 metric(s)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 50  <span class="ann-ar">#  AR3=+1 (averageUtilization=50)</span></pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Basic #2</strong><br>
+    Repository: <a href="https://github.com/Fardeen313/kube-main" target="_blank">github.com/Fardeen313/kube-main</a><br>
+    File: <code>day-4-horizonatl-scaling/hpa.yml</code><br>
+    Source: <a href="https://github.com/Fardeen313/kube-main/blob/HEAD/day-4-horizonatl-scaling/hpa.yml" target="_blank">github.com/Fardeen313/kube-main/blob/HEAD/day-4-horizonatl-scaling/hpa.yml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 4/13</span>
+  <span class="class-badge Basic">Basic</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="inactive">0</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 1/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 3/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  4/13  [Basic]</span>
+<span class="ann-meta">#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: nginx
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: nginx-hpa
+  minReplicas: 1  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 10  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 1 metric(s)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 1  <span class="ann-ar">#  AR3=+1 (averageUtilization=1)</span></pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Legacy minimal</strong><br>
+    Repository: <a href="https://github.com/ConsoleCatzirl/learn-k8s" target="_blank">github.com/ConsoleCatzirl/learn-k8s</a><br>
+    File: <code>deploy/app.yaml</code><br>
+    Source: <a href="https://github.com/ConsoleCatzirl/learn-k8s/blob/HEAD/deploy/app.yaml" target="_blank">github.com/ConsoleCatzirl/learn-k8s/blob/HEAD/deploy/app.yaml</a><br>
+    apiVersion: <code>autoscaling/v1</code>
+  </div>
+  <span class="score-badge">HFRS = 3/13</span>
+  <span class="class-badge Basic">Basic</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="inactive">0</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="inactive">0</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 0/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 3/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  3/13  [Basic]</span>
+<span class="ann-meta">#   SR = 0/5  (SR1=0 SR2=0 SR3=0 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)</span>
+# ----------------------------------------------------------
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: fastapp-cert
+spec:
+  secretName: fastapp-tls
+  duration: 336h
+  renewBefore: 72h
+  issuerRef:
+    kind: Issuer
+    name: selfsigned-issuer
+  commonName: "test.example.com"
+  isCA: true
+  dnsNames:
+  - "test.example.com"
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fastapp-in
+  labels:
+    app: fastapp-in
+  annotations:
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+spec:
+  tls:
+    - hosts:
+      - test.example.com
+      secretName: fastapp-tls
+  rules:
+  - host: test.example.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: fastapp-lb
+            port:
+              number: 80
+        path: /(ok|load)
+        pathType: Prefix
+---
+apiVersion: v1  <span class="ann-sr">#  SR1=0 (v1: no spec.metrics[])</span>
+kind: Service
+metadata:
+  name: fastapp-lb
+  labels:
+    app: fastapp-lb
+spec:
+  ports:
+    - port: 80
+  selector:
+    app: fastapp
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapp
+  labels:
+    app: fastapp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: fastapp
+  template:
+    metadata:
+      labels:
+        app: fastapp
+    spec:
+      containers:
+      - name: fastapp
+        image: registry.minikube/learn-k8s:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: 600m
+        livenessProbe:
+          exec:
+            command:
+              - curl
+              - --fail
+              - http://localhost/ok
+          initialDelaySeconds: 15
+          periodSeconds: 30
+
+---
+apiVersion: autoscaling/v1  <span class="ann-sr">#  SR1=0 (v1: no spec.metrics[])</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: fastapp-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: fastapp
+  minReplicas: 3  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 5  <span class="ann-ar">#  AR2=+1</span>
+  targetCPUUtilizationPercentage: 10</pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Basic v2 adoption</strong><br>
+    Repository: <a href="https://github.com/meghrajpawar1232/Tutorials" target="_blank">github.com/meghrajpawar1232/Tutorials</a><br>
+    File: <code>lessons/143/istiod/autoscale.yaml</code><br>
+    Source: <a href="https://github.com/meghrajpawar1232/Tutorials/blob/HEAD/lessons/143/istiod/autoscale.yaml" target="_blank">github.com/meghrajpawar1232/Tutorials/blob/HEAD/lessons/143/istiod/autoscale.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 4/13</span>
+  <span class="class-badge Basic">Basic</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="inactive">0</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 1/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 3/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  4/13  [Basic]</span>
+<span class="ann-meta">#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)</span>
+# ----------------------------------------------------------
+---
+# Source: istiod/templates/autoscale.yaml
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: istiod
+  namespace: istio-system
+  labels:
+    app: istiod
+    release: test
+    istio.io/rev: default
+    install.operator.istio.io/owning-resource: unknown
+    operator.istio.io/component: "Pilot"
+spec:
+  maxReplicas: 5  <span class="ann-ar">#  AR2=+1</span>
+  minReplicas: 1  <span class="ann-ar">#  AR1=+1</span>
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: istiod
+  metrics:  # 1 metric(s)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span></pre>
+</div>
+<h2>Moderate  (HFRS 6-8)</h2>
+
+<div class="card">
+  <div class="meta">
+    <strong>Moderate #1</strong><br>
+    Repository: <a href="https://github.com/HemantSudarshan/Compliance-GPT" target="_blank">github.com/HemantSudarshan/Compliance-GPT</a><br>
+    File: <code>deploy/kubernetes/deployment.yaml</code><br>
+    Source: <a href="https://github.com/HemantSudarshan/Compliance-GPT/blob/HEAD/deploy/kubernetes/deployment.yaml" target="_blank">github.com/HemantSudarshan/Compliance-GPT/blob/HEAD/deploy/kubernetes/deployment.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 7/13</span>
+  <span class="class-badge Moderate">Moderate</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  7/13  [Moderate]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+kind: Deployment
+metadata:
+  name: compliancegpt
+  labels:
+    app: compliancegpt
+    version: v2.1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: compliancegpt
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: compliancegpt
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: compliancegpt
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+
+      containers:
+        - name: compliancegpt
+          image: ghcr.io/your-org/compliancegpt:latest
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+
+          env:
+            - name: LLM_PROVIDER
+              valueFrom:
+                configMapKeyRef:
+                  name: compliancegpt-config
+                  key: llm_provider
+
+            - name: GROQ_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: compliancegpt-secrets
+                  key: groq-api-key
+
+            - name: WEAVIATE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: compliancegpt-secrets
+                  key: weaviate-url
+
+            - name: WEAVIATE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: compliancegpt-secrets
+                  key: weaviate-api-key
+
+            - name: RATE_LIMIT_REQUESTS
+              valueFrom:
+                configMapKeyRef:
+                  name: compliancegpt-config
+                  key: rate_limit
+
+            - name: LOG_LEVEL
+              value: "INFO"
+
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "2Gi"
+              cpu: "1000m"
+
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          volumeMounts:
+            - name: logs
+              mountPath: /app/logs
+            - name: cache
+              mountPath: /app/.cache
+
+      volumes:
+        - name: logs
+          emptyDir: {}
+        - name: cache
+          emptyDir:
+            sizeLimit: 1Gi
+
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                        - compliancegpt
+                topologyKey: kubernetes.io/hostname
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compliancegpt
+  labels:
+    app: compliancegpt
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    app: compliancegpt
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: compliancegpt-config
+data:
+  llm_provider: "groq"
+  rate_limit: "30"
+  cache_ttl: "300"
+  log_level: "INFO"
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: compliancegpt-secrets
+type: Opaque
+stringData:
+  groq-api-key: "your-groq-api-key"
+  weaviate-url: "your-weaviate-url"
+  weaviate-api-key: "your-weaviate-api-key"
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: compliancegpt
+  labels:
+    app: compliancegpt
+
+---
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: compliancegpt
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: compliancegpt
+  minReplicas: 2  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 10  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+    - type: Resource  # metric #2: Resource
+      resource:
+        name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+        target:
+          type: Utilization
+          averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+
+---
+apiVersion: networking.k8s.io/v1  <span class="ann-sr">#  SR1=+1 (networking.k8s.io/v1)</span>
+kind: Ingress
+metadata:
+  name: compliancegpt
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/rate-limit: "30"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+spec:
+  tls:
+    - hosts:
+        - api.compliancegpt.ai
+      secretName: compliancegpt-tls
+  rules:
+    - host: api.compliancegpt.ai
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: compliancegpt
+                port:
+                  number: 80
+
+---
+apiVersion: policy/v1  <span class="ann-sr">#  SR1=+1 (policy/v1)</span>
+kind: PodDisruptionBudget
+metadata:
+  name: compliancegpt
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: compliancegpt
+
+---
+apiVersion: networking.k8s.io/v1  <span class="ann-sr">#  SR1=+1 (networking.k8s.io/v1)</span>
+kind: NetworkPolicy
+metadata:
+  name: compliancegpt
+spec:
+  podSelector:
+    matchLabels:
+      app: compliancegpt
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 8000
+  egress:
+    - to: []  # Allow all egress for API calls
+      ports:
+        - protocol: TCP
+          port: 443</pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Moderate #2</strong><br>
+    Repository: <a href="https://github.com/utsab818/kubesimplify-devops-project" target="_blank">github.com/utsab818/kubesimplify-devops-project</a><br>
+    File: <code>deploy/hpa.yaml</code><br>
+    Source: <a href="https://github.com/utsab818/kubesimplify-devops-project/blob/HEAD/deploy/hpa.yaml" target="_blank">github.com/utsab818/kubesimplify-devops-project/blob/HEAD/deploy/hpa.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 7/13</span>
+  <span class="class-badge Moderate">Moderate</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  7/13  [Moderate]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: my-app-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: my-app
+  minReplicas: 1  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 10  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 20  <span class="ann-ar">#  AR3=+1 (averageUtilization=20)</span>
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+      target:
+        type: AverageValue
+        averageValue: 350Mi  <span class="ann-ar">#  AR3=+1 (averageValue=350Mi)</span></pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Dual-resource</strong><br>
+    Repository: <a href="https://github.com/tuaregsand/sand_framework" target="_blank">github.com/tuaregsand/sand_framework</a><br>
+    File: <code>scripts/deploy/kubernetes/hpa.yml</code><br>
+    Source: <a href="https://github.com/tuaregsand/sand_framework/blob/HEAD/scripts/deploy/kubernetes/hpa.yml" target="_blank">github.com/tuaregsand/sand_framework/blob/HEAD/scripts/deploy/kubernetes/hpa.yml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 7/13</span>
+  <span class="class-badge Moderate">Moderate</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  7/13  [Moderate]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: api-gateway
+  minReplicas: 2  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 10  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+---
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: worker-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: web3-worker
+  minReplicas: 1  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 5  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span></pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Signal-rich</strong><br>
+    Repository: <a href="https://github.com/ngoiThu0/thesis" target="_blank">github.com/ngoiThu0/thesis</a><br>
+    File: <code>package-analysis/infra/worker/scaler.yaml</code><br>
+    Source: <a href="https://github.com/ngoiThu0/thesis/blob/HEAD/package-analysis/infra/worker/scaler.yaml" target="_blank">github.com/ngoiThu0/thesis/blob/HEAD/package-analysis/infra/worker/scaler.yaml</a><br>
+    apiVersion: <code>autoscaling/v2beta2</code>
+  </div>
+  <span class="score-badge">HFRS = 6/13</span>
+  <span class="class-badge Moderate">Moderate</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="active">+1</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 3/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  6/13  [Moderate]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=0 SR3=1 SR4=1 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2beta2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2beta2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pubsub
+spec:
+  minReplicas: 1  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 1500  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 1 metric(s)
+  - external:
+      metric:
+        name: pubsub.googleapis.com|subscription|num_undelivered_messages
+        selector:
+          matchLabels:
+            resource.labels.subscription_id: workers
+      target:
+        type: AverageValue
+        averageValue: 1  <span class="ann-ar">#  AR3=+1 (averageValue=1)</span>
+    type: External
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: workers-deployment</pre>
+</div>
+<h2>Rich  (HFRS 9-11)</h2>
+
+<div class="card">
+  <div class="meta">
+    <strong>Rich #1</strong><br>
+    Repository: <a href="https://github.com/vigil-sec/vigil" target="_blank">github.com/vigil-sec/vigil</a><br>
+    File: <code>k8s-production.yaml</code><br>
+    Source: <a href="https://github.com/vigil-sec/vigil/blob/HEAD/k8s-production.yaml" target="_blank">github.com/vigil-sec/vigil/blob/HEAD/k8s-production.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 11/13</span>
+  <span class="class-badge Rich">Rich</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="active">+1</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="active">+1</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="active">+1</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="active">+1</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 4/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  11/13  [Rich]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+---
+# Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vigil-system
+  labels:
+    app.kubernetes.io/name: vigil
+    app.kubernetes.io/component: security
+---
+# ConfigMap for Vigil Configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vigil-config
+  namespace: vigil-system
+data:
+  VIGIL_TEE_ENABLED: "true"
+  VIGIL_TEE_TYPE: "auto"  # auto, sgx, sev, tdx, azure, none
+  VIGIL_AGENTSHIELD_TRANSPORT: "http"
+  VIGIL_AGENTSHIELD_URL: "http://agentshield-enclave:8443"
+  ENABLE_JWKS_VERIFICATION: "true"
+  LOG_LEVEL: "INFO"
+  VIGIL_CACHE_TTL: "3600"
+  VIGIL_QUOTE_CACHE_TTL: "3600"
+---
+# ConfigMap for AgentShield Configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentshield-config
+  namespace: vigil-system
+data:
+  AGENTSHIELD_PORT: "8443"
+  AGENTSHIELD_VSOCK_PORT: "5555"
+  AGENTSHIELD_VSOCK_CID: "3"
+---
+# Secret for API Keys
+apiVersion: v1
+kind: Secret
+metadata:
+  name: vigil-secrets
+  namespace: vigil-system
+type: Opaque
+data:
+  # Base64 encoded api_keys.json
+  # Create with: kubectl create secret generic vigil-secrets --from-file=api_keys.json=./api_keys.json -n vigil-system
+  api_keys.json: ""
+---
+# Secret for AgentShield Measurement Policy
+apiVersion: v1
+kind: Secret
+metadata:
+  name: agentshield-secrets
+  namespace: vigil-system
+type: Opaque
+data:
+  # Base64 encoded agentshield_policy.json
+  # Create with: kubectl create secret generic agentshield-secrets --from-file=policy.json=./agentshield_policy.json -n vigil-system
+  policy.json: ""
+---
+# PersistentVolumeClaim for Logs
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vigil-logs-pvc
+  namespace: vigil-system
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard
+---
+# AgentShield Enclave Deployment
+apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+kind: Deployment
+metadata:
+  name: agentshield-enclave
+  namespace: vigil-system
+  labels:
+    app: agentshield-enclave
+    component: tee-verifier
+spec:
+  replicas: 2  # High availability
+  selector:
+    matchLabels:
+      app: agentshield-enclave
+  template:
+    metadata:
+      labels:
+        app: agentshield-enclave
+        component: tee-verifier
+    spec:
+      # Node affinity for TEE-capable nodes
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: node.kubernetes.io/tee
+                    operator: In
+                    values:
+                      - sgx
+                      - sev
+                      - tdx
+      containers:
+        - name: agentshield
+          image: vigil/agentshield-enclave:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8443
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: agentshield-config
+          volumeMounts:
+            - name: policy
+              mountPath: /app/policy.json
+              subPath: policy.json
+              readOnly: true
+            # Mount TEE device nodes (platform-specific)
+            - name: sgx-enclave
+              mountPath: /dev/sgx_enclave
+              readOnly: false
+            - name: sgx-provision
+              mountPath: /dev/sgx_provision
+              readOnly: false
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "2000m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8443
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8443
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          securityContext:
+            capabilities:
+              add:
+                - SYS_RAWIO  # For TEE device access
+            privileged: false
+            runAsNonRoot: true
+            runAsUser: 1000
+            readOnlyRootFilesystem: true
+      volumes:
+        - name: policy
+          secret:
+            secretName: agentshield-secrets
+            items:
+              - key: policy.json
+                path: policy.json
+        # TEE device volumes (platform-specific)
+        - name: sgx-enclave
+          hostPath:
+            path: /dev/sgx_enclave
+            type: CharDevice
+        - name: sgx-provision
+          hostPath:
+            path: /dev/sgx_provision
+            type: CharDevice
+---
+# AgentShield Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentshield-enclave
+  namespace: vigil-system
+  labels:
+    app: agentshield-enclave
+spec:
+  type: ClusterIP
+  selector:
+    app: agentshield-enclave
+  ports:
+    - name: http
+      port: 8443
+      targetPort: 8443
+      protocol: TCP
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 3600
+---
+# Vigil TEE Gateway Deployment
+apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+kind: Deployment
+metadata:
+  name: vigil-tee-gateway
+  namespace: vigil-system
+  labels:
+    app: vigil-tee-gateway
+    component: api-gateway
+spec:
+  replicas: 3  # Horizontal scaling
+  selector:
+    matchLabels:
+      app: vigil-tee-gateway
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: vigil-tee-gateway
+        component: api-gateway
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      # Node affinity for TEE-capable nodes
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: node.kubernetes.io/tee
+                    operator: In
+                    values:
+                      - sgx
+                      - sev
+                      - tdx
+                      - azure-cc
+        # Pod anti-affinity for high availability
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                        - vigil-tee-gateway
+                topologyKey: kubernetes.io/hostname
+      containers:
+        - name: vigil
+          image: vigil/vigil-tee:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: vigil-config
+          volumeMounts:
+            - name: api-keys
+              mountPath: /app/api_keys.json
+              subPath: api_keys.json
+              readOnly: true
+            - name: logs
+              mountPath: /app/logs
+            # Mount TEE device nodes
+            - name: sgx-enclave
+              mountPath: /dev/sgx_enclave
+              readOnly: false
+            - name: sgx-provision
+              mountPath: /dev/sgx_provision
+              readOnly: false
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "1000m"
+            limits:
+              memory: "4Gi"
+              cpu: "4000m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          securityContext:
+            capabilities:
+              add:
+                - SYS_RAWIO  # For TEE device access
+              drop:
+                - ALL
+            privileged: false
+            runAsNonRoot: true
+            runAsUser: 1000
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+      volumes:
+        - name: api-keys
+          secret:
+            secretName: vigil-secrets
+            items:
+              - key: api_keys.json
+                path: api_keys.json
+        - name: logs
+          persistentVolumeClaim:
+            claimName: vigil-logs-pvc
+        - name: sgx-enclave
+          hostPath:
+            path: /dev/sgx_enclave
+            type: CharDevice
+        - name: sgx-provision
+          hostPath:
+            path: /dev/sgx_provision
+            type: CharDevice
+---
+# Vigil Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: vigil-tee-gateway
+  namespace: vigil-system
+  labels:
+    app: vigil-tee-gateway
+spec:
+  type: LoadBalancer
+  selector:
+    app: vigil-tee-gateway
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+      protocol: TCP
+    - name: https
+      port: 443
+      targetPort: 8000
+      protocol: TCP
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 3600
+---
+# HorizontalPodAutoscaler for Vigil
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: vigil-tee-gateway-hpa
+  namespace: vigil-system
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: vigil-tee-gateway
+  minReplicas: 3  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 20  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+    - type: Resource  # metric #2: Resource
+      resource:
+        name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+        target:
+          type: Utilization
+          averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+  behavior:  <span class="ann-cr">#  CR1=+1</span>
+    scaleDown:  <span class="ann-cr">#  CR3=+1</span>
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Percent  # metric #3: Percent
+          value: 50
+          periodSeconds: 60
+    scaleUp:  <span class="ann-cr">#  CR2=+1</span>
+      stabilizationWindowSeconds: 60
+      policies:
+        - type: Percent  # metric #4: Percent
+          value: 100
+          periodSeconds: 30
+---
+# PodDisruptionBudget for High Availability
+apiVersion: policy/v1  <span class="ann-sr">#  SR1=+1 (policy/v1)</span>
+kind: PodDisruptionBudget
+metadata:
+  name: vigil-tee-gateway-pdb
+  namespace: vigil-system
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: vigil-tee-gateway
+---
+# NetworkPolicy - Isolate AgentShield
+apiVersion: networking.k8s.io/v1  <span class="ann-sr">#  SR1=+1 (networking.k8s.io/v1)</span>
+kind: NetworkPolicy
+metadata:
+  name: agentshield-network-policy
+  namespace: vigil-system
+spec:
+  podSelector:
+    matchLabels:
+      app: agentshield-enclave
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Only allow traffic from Vigil gateway
+    - from:
+        - podSelector:
+            matchLabels:
+              app: vigil-tee-gateway
+      ports:
+        - protocol: TCP
+          port: 8443
+  egress:
+    # Allow DNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+    # Allow external attestation services (Intel IAS, Azure Attestation, etc.)
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 443
+---
+# NetworkPolicy - Vigil Gateway
+apiVersion: networking.k8s.io/v1  <span class="ann-sr">#  SR1=+1 (networking.k8s.io/v1)</span>
+kind: NetworkPolicy
+metadata:
+  name: vigil-gateway-network-policy
+  namespace: vigil-system
+spec:
+  podSelector:
+    matchLabels:
+      app: vigil-tee-gateway
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow traffic from anywhere (public API)
+    - ports:
+        - protocol: TCP
+          port: 8000
+  egress:
+    # Allow DNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+    # Allow AgentShield communication
+    - to:
+        - podSelector:
+            matchLabels:
+              app: agentshield-enclave
+      ports:
+        - protocol: TCP
+          port: 8443
+    # Allow LLM provider APIs (OpenAI, Anthropic, etc.)
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 443</pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Rich #2</strong><br>
+    Repository: <a href="https://github.com/S1D007/Web-Sockets-EX" target="_blank">github.com/S1D007/Web-Sockets-EX</a><br>
+    File: <code>k8s/06-hpa.yaml</code><br>
+    Source: <a href="https://github.com/S1D007/Web-Sockets-EX/blob/HEAD/k8s/06-hpa.yaml" target="_blank">github.com/S1D007/Web-Sockets-EX/blob/HEAD/k8s/06-hpa.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 11/13</span>
+  <span class="class-badge Rich">Rich</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="active">+1</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="active">+1</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="active">+1</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="active">+1</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 4/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  11/13  [Rich]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: websocket-app-hpa
+  namespace: websocket-app
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: websocket-app
+  minReplicas: 3  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 20  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+  behavior:  <span class="ann-cr">#  CR1=+1</span>
+    scaleUp:  <span class="ann-cr">#  CR2=+1</span>
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Percent  # metric #3: Percent
+        value: 50
+        periodSeconds: 30
+    scaleDown:  <span class="ann-cr">#  CR3=+1</span>
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent  # metric #4: Percent
+        value: 20
+        periodSeconds: 60</pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Behavior-aware</strong><br>
+    Repository: <a href="https://github.com/danalderslade/FinCEN_SAR" target="_blank">github.com/danalderslade/FinCEN_SAR</a><br>
+    File: <code>k8s/hpa.yml</code><br>
+    Source: <a href="https://github.com/danalderslade/FinCEN_SAR/blob/HEAD/k8s/hpa.yml" target="_blank">github.com/danalderslade/FinCEN_SAR/blob/HEAD/k8s/hpa.yml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 11/13</span>
+  <span class="class-badge Rich">Rich</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="active">+1</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="active">+1</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="active">+1</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="active">+1</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 4/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  11/13  [Rich]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: sar-api-hpa
+  namespace: fincen-sar
+  labels:
+    app.kubernetes.io/name: sar-api
+    app.kubernetes.io/part-of: fincen-sar
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: sar-api
+  minReplicas: 2  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 8  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+    - type: Resource  # metric #2: Resource
+      resource:
+        name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+        target:
+          type: Utilization
+          averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+  behavior:  <span class="ann-cr">#  CR1=+1</span>
+    scaleUp:  <span class="ann-cr">#  CR2=+1</span>
+      stabilizationWindowSeconds: 60
+      policies:
+        - type: Pods  # metric #3: Pods
+          value: 2
+          periodSeconds: 60
+    scaleDown:  <span class="ann-cr">#  CR3=+1</span>
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Pods  # metric #4: Pods
+          value: 1
+          periodSeconds: 120
+---
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: sar-web-hpa
+  namespace: fincen-sar
+  labels:
+    app.kubernetes.io/name: sar-web
+    app.kubernetes.io/part-of: fincen-sar
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: sar-web
+  minReplicas: 2  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 6  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span></pre>
+</div>
+<h2>Highly Rich  (HFRS 12-13)</h2>
+
+<div class="card">
+  <div class="meta">
+    <strong>Highly Rich #1</strong><br>
+    Repository: <a href="https://github.com/DanielGlorieux/projDevOps" target="_blank">github.com/DanielGlorieux/projDevOps</a><br>
+    File: <code>kubernetes/06-hpa.yaml</code><br>
+    Source: <a href="https://github.com/DanielGlorieux/projDevOps/blob/HEAD/kubernetes/06-hpa.yaml" target="_blank">github.com/DanielGlorieux/projDevOps/blob/HEAD/kubernetes/06-hpa.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 13/13</span>
+  <span class="class-badge Highly-Rich">Highly Rich</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="active">+1</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="active">+1</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 5/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="active">+1</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="active">+1</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="active">+1</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="active">+1</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 4/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  13/13  [Highly Rich]</span>
+<span class="ann-meta">#   SR = 5/5  (SR1=1 SR2=1 SR3=1 SR4=1 SR5=1)</span>
+<span class="ann-meta">#   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ml-app-hpa
+  namespace: production
+  labels:
+    app: ml-prediction
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: ml-app-deployment
+
+  minReplicas: 3  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 10  <span class="ann-ar">#  AR2=+1</span>
+
+  metrics:  # 3 metric(s)  SR2=+1
+  # CPU-based scaling
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+
+  # Memory-based scaling
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+
+  # Custom metrics (nécessite Prometheus Adapter)
+  - type: Pods  # metric #3: Pods  SR4=+1
+    pods:
+      metric:
+        name: http_requests_per_second
+      target:
+        type: AverageValue
+        averageValue: "1000"  <span class="ann-ar">#  AR3=+1 (averageValue="1000")</span>
+
+  behavior:  <span class="ann-cr">#  CR1=+1</span>
+    scaleDown:  <span class="ann-cr">#  CR3=+1</span>
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent  # metric #4: Percent
+        value: 50
+        periodSeconds: 60
+      - type: Pods  # metric #5: Pods  SR4=+1
+        value: 2
+        periodSeconds: 60
+      selectPolicy: Min
+
+    scaleUp:  <span class="ann-cr">#  CR2=+1</span>
+      stabilizationWindowSeconds: 0
+      policies:
+      - type: Percent  # metric #6: Percent
+        value: 100
+        periodSeconds: 30
+      - type: Pods  # metric #7: Pods  SR4=+1
+        value: 4
+        periodSeconds: 30
+      selectPolicy: Max</pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Highly Rich #2</strong><br>
+    Repository: <a href="https://github.com/IT21182914/WSO2-Final-Project-Inventory-Stock-Management-Microservices-System" target="_blank">github.com/IT21182914/WSO2-Final-Project-Inventory-Stock-Management-Microservices-System</a><br>
+    File: <code>k8s/base/gateway/kong-hpa.yaml</code><br>
+    Source: <a href="https://github.com/IT21182914/WSO2-Final-Project-Inventory-Stock-Management-Microservices-System/blob/HEAD/k8s/base/gateway/kong-hpa.yaml" target="_blank">github.com/IT21182914/WSO2-Final-Project-Inventory-Stock-Management-Microservices-System/blob/HEAD/k8s/base/gateway/kong-hpa.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 13/13</span>
+  <span class="class-badge Highly-Rich">Highly Rich</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="active">+1</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="active">+1</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 5/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="active">+1</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="active">+1</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="active">+1</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="active">+1</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 4/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  13/13  [Highly Rich]</span>
+<span class="ann-meta">#   SR = 5/5  (SR1=1 SR2=1 SR3=1 SR4=1 SR5=1)</span>
+<span class="ann-meta">#   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: kong-gateway-hpa
+  namespace: kong
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: kong-gateway
+  minReplicas: 2  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 10  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 3 metric(s)  SR2=+1
+  # Scale based on CPU
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+  # Scale based on memory
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+  # Scale based on custom metrics (requests per second)
+  - type: Pods  # metric #3: Pods  SR4=+1
+    pods:
+      metric:
+        name: http_requests_per_second
+      target:
+        type: AverageValue
+        averageValue: "2000"  # Higher threshold for gateway  # AR3=+1 (averageValue="2000"  <span class="ann-ar">#  Higher threshold for gateway)</span>
+  behavior:  <span class="ann-cr">#  CR1=+1</span>
+    scaleUp:  <span class="ann-cr">#  CR2=+1</span>
+      stabilizationWindowSeconds: 0
+      policies:
+      - type: Percent  # metric #4: Percent
+        value: 100
+        periodSeconds: 15
+      - type: Pods  # metric #5: Pods  SR4=+1
+        value: 4
+        periodSeconds: 15
+      selectPolicy: Max
+    scaleDown:  <span class="ann-cr">#  CR3=+1</span>
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent  # metric #6: Percent
+        value: 50
+        periodSeconds: 15
+      - type: Pods  # metric #7: Pods  SR4=+1
+        value: 2
+        periodSeconds: 15
+      selectPolicy: Min</pre>
+</div>
+<h2>By archetype (Table 5)</h2>
+
+<div class="card">
+  <div class="meta">
+    <strong>Legacy minimal</strong><br>
+    Repository: <a href="https://github.com/ConsoleCatzirl/learn-k8s" target="_blank">github.com/ConsoleCatzirl/learn-k8s</a><br>
+    File: <code>deploy/app.yaml</code><br>
+    Source: <a href="https://github.com/ConsoleCatzirl/learn-k8s/blob/HEAD/deploy/app.yaml" target="_blank">github.com/ConsoleCatzirl/learn-k8s/blob/HEAD/deploy/app.yaml</a><br>
+    apiVersion: <code>autoscaling/v1</code>
+  </div>
+  <span class="score-badge">HFRS = 3/13</span>
+  <span class="class-badge Basic">Basic</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="inactive">0</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="inactive">0</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 0/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 3/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  3/13  [Basic]</span>
+<span class="ann-meta">#   SR = 0/5  (SR1=0 SR2=0 SR3=0 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)</span>
+# ----------------------------------------------------------
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: fastapp-cert
+spec:
+  secretName: fastapp-tls
+  duration: 336h
+  renewBefore: 72h
+  issuerRef:
+    kind: Issuer
+    name: selfsigned-issuer
+  commonName: "test.example.com"
+  isCA: true
+  dnsNames:
+  - "test.example.com"
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fastapp-in
+  labels:
+    app: fastapp-in
+  annotations:
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+spec:
+  tls:
+    - hosts:
+      - test.example.com
+      secretName: fastapp-tls
+  rules:
+  - host: test.example.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: fastapp-lb
+            port:
+              number: 80
+        path: /(ok|load)
+        pathType: Prefix
+---
+apiVersion: v1  <span class="ann-sr">#  SR1=0 (v1: no spec.metrics[])</span>
+kind: Service
+metadata:
+  name: fastapp-lb
+  labels:
+    app: fastapp-lb
+spec:
+  ports:
+    - port: 80
+  selector:
+    app: fastapp
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapp
+  labels:
+    app: fastapp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: fastapp
+  template:
+    metadata:
+      labels:
+        app: fastapp
+    spec:
+      containers:
+      - name: fastapp
+        image: registry.minikube/learn-k8s:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: 600m
+        livenessProbe:
+          exec:
+            command:
+              - curl
+              - --fail
+              - http://localhost/ok
+          initialDelaySeconds: 15
+          periodSeconds: 30
+
+---
+apiVersion: autoscaling/v1  <span class="ann-sr">#  SR1=0 (v1: no spec.metrics[])</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: fastapp-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: fastapp
+  minReplicas: 3  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 5  <span class="ann-ar">#  AR2=+1</span>
+  targetCPUUtilizationPercentage: 10</pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Basic v2 adoption</strong><br>
+    Repository: <a href="https://github.com/meghrajpawar1232/Tutorials" target="_blank">github.com/meghrajpawar1232/Tutorials</a><br>
+    File: <code>lessons/143/istiod/autoscale.yaml</code><br>
+    Source: <a href="https://github.com/meghrajpawar1232/Tutorials/blob/HEAD/lessons/143/istiod/autoscale.yaml" target="_blank">github.com/meghrajpawar1232/Tutorials/blob/HEAD/lessons/143/istiod/autoscale.yaml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 4/13</span>
+  <span class="class-badge Basic">Basic</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="inactive">0</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 1/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 3/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  4/13  [Basic]</span>
+<span class="ann-meta">#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)</span>
+# ----------------------------------------------------------
+---
+# Source: istiod/templates/autoscale.yaml
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: istiod
+  namespace: istio-system
+  labels:
+    app: istiod
+    release: test
+    istio.io/rev: default
+    install.operator.istio.io/owning-resource: unknown
+    operator.istio.io/component: "Pilot"
+spec:
+  maxReplicas: 5  <span class="ann-ar">#  AR2=+1</span>
+  minReplicas: 1  <span class="ann-ar">#  AR1=+1</span>
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: istiod
+  metrics:  # 1 metric(s)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span></pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Dual-resource</strong><br>
+    Repository: <a href="https://github.com/tuaregsand/sand_framework" target="_blank">github.com/tuaregsand/sand_framework</a><br>
+    File: <code>scripts/deploy/kubernetes/hpa.yml</code><br>
+    Source: <a href="https://github.com/tuaregsand/sand_framework/blob/HEAD/scripts/deploy/kubernetes/hpa.yml" target="_blank">github.com/tuaregsand/sand_framework/blob/HEAD/scripts/deploy/kubernetes/hpa.yml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 7/13</span>
+  <span class="class-badge Moderate">Moderate</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  7/13  [Moderate]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: api-gateway
+  minReplicas: 2  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 10  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+---
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: worker-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: web3-worker
+  minReplicas: 1  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 5  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+      target:
+        type: Utilization
+        averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span></pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Behavior-aware</strong><br>
+    Repository: <a href="https://github.com/danalderslade/FinCEN_SAR" target="_blank">github.com/danalderslade/FinCEN_SAR</a><br>
+    File: <code>k8s/hpa.yml</code><br>
+    Source: <a href="https://github.com/danalderslade/FinCEN_SAR/blob/HEAD/k8s/hpa.yml" target="_blank">github.com/danalderslade/FinCEN_SAR/blob/HEAD/k8s/hpa.yml</a><br>
+    apiVersion: <code>autoscaling/v2</code>
+  </div>
+  <span class="score-badge">HFRS = 11/13</span>
+  <span class="class-badge Rich">Rich</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="active">+1</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="inactive">0</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="active">+1</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="active">+1</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="active">+1</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="active">+1</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 4/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="active">+1</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 4/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  11/13  [Rich]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)</span>
+<span class="ann-meta">#   CR = 4/4  (CR1=1 CR2=1 CR3=1 CR4=1)</span>
+<span class="ann-meta">#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: sar-api-hpa
+  namespace: fincen-sar
+  labels:
+    app.kubernetes.io/name: sar-api
+    app.kubernetes.io/part-of: fincen-sar
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: sar-api
+  minReplicas: 2  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 8  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span>
+    - type: Resource  # metric #2: Resource
+      resource:
+        name: memory  <span class="ann-sr">#  SR3=+1 (non-CPU: memory)</span>
+        target:
+          type: Utilization
+          averageUtilization: 80  <span class="ann-ar">#  AR3=+1 (averageUtilization=80)</span>
+  behavior:  <span class="ann-cr">#  CR1=+1</span>
+    scaleUp:  <span class="ann-cr">#  CR2=+1</span>
+      stabilizationWindowSeconds: 60
+      policies:
+        - type: Pods  # metric #3: Pods
+          value: 2
+          periodSeconds: 60
+    scaleDown:  <span class="ann-cr">#  CR3=+1</span>
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Pods  # metric #4: Pods
+          value: 1
+          periodSeconds: 120
+---
+apiVersion: autoscaling/v2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: sar-web-hpa
+  namespace: fincen-sar
+  labels:
+    app.kubernetes.io/name: sar-web
+    app.kubernetes.io/part-of: fincen-sar
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: sar-web
+  minReplicas: 2  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 6  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 2 metric(s)  SR2=+1
+    - type: Resource  # metric #1: Resource
+      resource:
+        name: cpu  # CPU metric
+        target:
+          type: Utilization
+          averageUtilization: 70  <span class="ann-ar">#  AR3=+1 (averageUtilization=70)</span></pre>
+</div>
+
+<div class="card">
+  <div class="meta">
+    <strong>Signal-rich</strong><br>
+    Repository: <a href="https://github.com/ngoiThu0/thesis" target="_blank">github.com/ngoiThu0/thesis</a><br>
+    File: <code>package-analysis/infra/worker/scaler.yaml</code><br>
+    Source: <a href="https://github.com/ngoiThu0/thesis/blob/HEAD/package-analysis/infra/worker/scaler.yaml" target="_blank">github.com/ngoiThu0/thesis/blob/HEAD/package-analysis/infra/worker/scaler.yaml</a><br>
+    apiVersion: <code>autoscaling/v2beta2</code>
+  </div>
+  <span class="score-badge">HFRS = 6/13</span>
+  <span class="class-badge Moderate">Moderate</span>
+  <br><br>
+  <table><tr><th>Comp</th><th>Value</th><th>Description (paper, §4.4)</th></tr><tr><td><span class="dim-SR">SR1</span></td><td class="active">+1</td><td>v2-family API (enables spec.metrics[])</td></tr><tr><td><span class="dim-SR">SR2</span></td><td class="inactive">0</td><td>2 or more metrics configured</td></tr><tr><td><span class="dim-SR">SR3</span></td><td class="active">+1</td><td>at least one non-CPU metric</td></tr><tr><td><span class="dim-SR">SR4</span></td><td class="active">+1</td><td>External, Pods or Object type (requires external adapter)</td></tr><tr><td><span class="dim-SR">SR5</span></td><td class="inactive">0</td><td>2 or more distinct metric types</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>SR = 3/5</b></td><td></td></tr><tr><td><span class="dim-CR">CR1</span></td><td class="inactive">0</td><td>spec.behavior present and non-empty</td></tr><tr><td><span class="dim-CR">CR2</span></td><td class="inactive">0</td><td>scaleUp explicitly configured</td></tr><tr><td><span class="dim-CR">CR3</span></td><td class="inactive">0</td><td>scaleDown explicitly configured</td></tr><tr><td><span class="dim-CR">CR4</span></td><td class="inactive">0</td><td>both scaleUp and scaleDown configured</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>CR = 0/4</b></td><td></td></tr><tr><td><span class="dim-AR">AR1</span></td><td class="active">+1</td><td>spec.minReplicas explicitly set</td></tr><tr><td><span class="dim-AR">AR2</span></td><td class="active">+1</td><td>spec.maxReplicas present</td></tr><tr><td><span class="dim-AR">AR3</span></td><td class="active">+1</td><td>at least one numeric target value</td></tr><tr><td><span class="dim-AR">AR4</span></td><td class="inactive">0</td><td>2 or more distinct target values or target kinds</td></tr><tr style="background:#f8f8f8"><td colspan=2><b>AR = 3/4</b></td><td></td></tr></table>
+  <h3>Annotated YAML</h3>
+  <pre><span class="ann-meta"># HFRS annotation  |  6/13  [Moderate]</span>
+<span class="ann-meta">#   SR = 3/5  (SR1=1 SR2=0 SR3=1 SR4=1 SR5=0)</span>
+<span class="ann-meta">#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)</span>
+<span class="ann-meta">#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)</span>
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2beta2  <span class="ann-sr">#  SR1=+1 (autoscaling/v2beta2)</span>
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pubsub
+spec:
+  minReplicas: 1  <span class="ann-ar">#  AR1=+1</span>
+  maxReplicas: 1500  <span class="ann-ar">#  AR2=+1</span>
+  metrics:  # 1 metric(s)
+  - external:
+      metric:
+        name: pubsub.googleapis.com|subscription|num_undelivered_messages
+        selector:
+          matchLabels:
+            resource.labels.subscription_id: workers
+      target:
+        type: AverageValue
+        averageValue: 1  <span class="ann-ar">#  AR3=+1 (averageValue=1)</span>
+    type: External
+  scaleTargetRef:
+    apiVersion: apps/v1  <span class="ann-sr">#  SR1=+1 (apps/v1)</span>
+    kind: Deployment
+    name: workers-deployment</pre>
+</div>
+
+</body></html>

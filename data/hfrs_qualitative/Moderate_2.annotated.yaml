@@ -1,0 +1,32 @@
+# HFRS annotation  |  7/13  [Moderate]
+# Source     : https://github.com/utsab818/kubesimplify-devops-project/blob/HEAD/deploy/hpa.yaml
+# Repository : github.com/utsab818/kubesimplify-devops-project
+# File       : deploy/hpa.yaml
+#   SR = 3/5  (SR1=1 SR2=1 SR3=1 SR4=0 SR5=0)
+#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
+#   AR = 4/4  (AR1=1 AR2=1 AR3=1 AR4=1)
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
+kind: HorizontalPodAutoscaler
+metadata:
+  name: my-app-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: my-app
+  minReplicas: 1  # AR1=+1
+  maxReplicas: 10  # AR2=+1
+  metrics:  # 2 metric(s)  SR2=+1
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 20  # AR3=+1 (averageUtilization=20)
+  - type: Resource  # metric #2: Resource
+    resource:
+      name: memory  # SR3=+1 (non-CPU: memory)
+      target:
+        type: AverageValue
+        averageValue: 350Mi  # AR3=+1 (averageValue=350Mi)

@@ -1,0 +1,35 @@
+# HFRS annotation  |  4/13  [Basic]
+# Source     : https://github.com/meghrajpawar1232/Tutorials/blob/HEAD/lessons/143/istiod/autoscale.yaml
+# Repository : github.com/meghrajpawar1232/Tutorials
+# File       : lessons/143/istiod/autoscale.yaml
+#   SR = 1/5  (SR1=1 SR2=0 SR3=0 SR4=0 SR5=0)
+#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
+# ----------------------------------------------------------
+---
+# Source: istiod/templates/autoscale.yaml
+apiVersion: autoscaling/v2  # SR1=+1 (autoscaling/v2)
+kind: HorizontalPodAutoscaler
+metadata:
+  name: istiod
+  namespace: istio-system
+  labels:
+    app: istiod
+    release: test
+    istio.io/rev: default
+    install.operator.istio.io/owning-resource: unknown
+    operator.istio.io/component: "Pilot"
+spec:
+  maxReplicas: 5  # AR2=+1
+  minReplicas: 1  # AR1=+1
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: istiod
+  metrics:  # 1 metric(s)
+  - type: Resource  # metric #1: Resource
+    resource:
+      name: cpu  # CPU metric
+      target:
+        type: Utilization
+        averageUtilization: 80  # AR3=+1 (averageUtilization=80)

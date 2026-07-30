@@ -1,141 +1,97 @@
-# A Large-Scale Empirical Study of Horizontal Pod Autoscaler Usage in Open-Source Kubernetes Projects
+# Horizontal Pod Autoscaler Configuration and Maintenance Study
 
-Research artifact for the study *A Large-Scale Empirical Study of Horizontal Pod Autoscaler Usage in Open-Source Kubernetes Projects*.
+This repository contains the data and Jupyter notebooks used to study how Kubernetes Horizontal Pod Autoscaler (HPA) manifests are configured and maintained in public GitHub repositories.
 
-The package contains the mined dataset and the analysis notebooks used to examine how Kubernetes Horizontal Pod Autoscaler (HPA) manifests are configured, maintained, and underutilized in public GitHub repositories. It reproduces the study's tables, figures, and statistics, including the HPA Feature Richness Score (HFRS), configuration archetypes, and configuration risk indicators.
+The reproducible analysis uses a frozen corpus with a reference timestamp of **2026-04-24 14:10:15 UTC**. The final file-level dataset contains 9,764 HPA-containing files from 7,013 repositories and 16,506 metric definitions. The search stage reached 12,741 candidate repositories.
 
-## What is included
+The package includes the HPA Feature Richness Score (HFRS), five configuration archetypes, six configuration smells (S1–S6), maintenance analyses, sensitivity subsets, and the timestamp-validated Phase 6 co-evolution sample.
+
+**Archived artifact:** <https://doi.org/10.5281/zenodo.21422468>
+
+## Repository structure
 
 | Path | Description |
 | --- | --- |
-| `1_mine_hpa_usage.ipynb` | Mines candidate HPA files from GitHub and builds the raw mining outputs. Requires a GitHub token and takes several hours. |
-| `notebook2/2_1_classify_hpa.ipynb` | Analyzes API versions, temporal evolution, and field adoption. |
-| `notebook2/2_2_classify_hpa.ipynb` | Analyzes metric and target types, metric combinations, and behavior policies. |
-| `notebook2/2_3_classify_hpa.ipynb` | Computes HFRS, configuration archetypes, and capability adoption. |
-| `notebook2/2_4_classify_hpa.ipynb` | Runs repository-level and behavior-policy analyses. |
-| `notebook2/2_5_classify_hpa.ipynb` | Examines configuration risk indicators, hypotheses, and feature-model evidence. |
-| `notebook3/3_1_msr_repository_analysis.ipynb` | Analyzes repository maintenance status, HFRS, configuration profiles, and co-evolution. |
-| `notebook3/3_2_msr_repository_analysis.ipynb` | Runs sensitivity analyses and summarizes the configuration risk indicators. |
-| `data/` | Curated CSV files that Notebooks 2 and 3 read. |
-| `data/figures/notebook2/` | PDF figures written by Notebook 2. |
-| `data/figures/notebook3/` | PDF figures written by Notebook 3. |
-| `requirements.txt` | Python dependencies. |
-| `LICENSE` | MIT License. |
+| `1_mine_hpa_empircal_study.ipynb` | Documents the mining pipeline and, in frozen mode, rebuilds the corrected derived datasets without querying GitHub. |
+| `notebook2/2_1_classify_hpa.ipynb` | API-version, temporal, and field-adoption analyses. |
+| `notebook2/2_2_classify_hpa.ipynb` | Metric types, targets, combinations, and behavior-policy analyses. |
+| `notebook2/2_3_classify_hpa.ipynb` | Corrected HFRS, richness classes, archetypes, bootstrap intervals, and YAML recomputation check. |
+| `notebook2/2_4_classify_hpa.ipynb` | Repository-level and behavior-policy analyses. |
+| `notebook2/2_5_classify_hpa.ipynb` | Additional hypotheses, metric ordering, and feature-model evidence. |
+| `notebook3/3_1_msr_repository_analysis.ipynb` | Repository maintenance, toy-project heuristic, HFRS, and temporal analyses. |
+| `notebook3/3_2_msr_repository_analysis.ipynb` | Reported inferential tests, sensitivity subsets, S1–S6 configuration smells, and Phase 6 analyses. |
+| `data/` | Frozen inputs, corrected derived CSV files, validation artifacts, and generated figures. |
+| `data.zip` | Downloadable archive containing the same versioned files stored in `data/`. |
+| `repos_history.zip` | Preserved manifest-history archive used by the analyses that inspect earlier file versions. |
+| `provenance/` | Notebook 1 from the preserved April 24, 2026 execution, including its original outputs. |
+| `requirements.txt` | Python dependencies required by the notebooks. |
 
-### Dataset files
+The older files under `minimal-notebooks/` are retained from the `main` branch for historical reference. They are not part of the validated execution sequence described below.
 
-| File | Rows | Content |
-| --- | --- | --- |
-| `hpa_hfrs_full.csv` | 9,764 | One row per HPA manifest, with the parsed fields, the 13 HFRS components, the HFRS score and class, and the archetype label. |
-| `phase4_latest.csv` | 16,506 | One row per metric definition, with the metric type, target type, and target value. |
-| `hpa_repo_aggregated.csv` | 12,741 | One row per mined repository, with GitHub metadata, activity dates, and the toy-project and confidence indicators. |
-| `phase3_latest.csv` | 9,795 | Repository and path metadata for every parsed candidate file, including the Helm templates later excluded. |
-| `phase3_file_commits_latest.csv` | 9,770 | Most recent commit touching each candidate file, used to classify maintenance age. |
-| `phase6_commit_timeline_latest.csv` | 8,926 | Commit timeline for the 169 repositories of the stratified co-evolution sample. |
-| `phase6_coevolution.csv` | 241 | The 241 co-evolution events observed in the stratified sample of 169 repositories, which covers 70 active, 50 outdated, and 49 intermediate ones. |
-| `hpa_hfrs.csv` | 9,764 | Reduced HFRS view kept for convenience. |
+## Frozen datasets
 
-The study corpus contains 12,741 repositories, 7,013 of them with at least one retained HPA file, 9,764 HPA manifests, and 16,506 metric definitions.
+| File | Rows | Purpose |
+| --- | ---: | --- |
+| `phase3_latest.csv` | 9,795 | Accepted HPA documents found in 9,770 physical files. |
+| `phase3_file_commits_latest.csv` | 9,770 | Valid file-specific last-commit date for every validated HPA path. |
+| `phase4_latest.csv` | 16,506 | One row per extracted metric definition. |
+| `hpa_repo_aggregated.csv` | 12,741 | Candidate-repository metadata and repository-level HPA maintenance fields. |
+| `hpa_hfrs.csv` | 9,764 | Compact corrected HFRS view. |
+| `hpa_hfrs_full.csv` | 9,764 | Corrected HFRS components, classes, archetypes, maintenance fields, and toy-project indicators. |
+| `hfrs_correction_audit.csv` | 55 | Files whose HFRS changed after the AR2 or API-compatible behavior corrections. |
+| `phase6_commit_timeline_raw_169.csv` | 8,926 | Raw audit timeline associated with 169 repository names. |
+| `phase6_commit_timeline_final.csv` | 6,654 | Timestamp-valid timeline covering 130 repositories: 50 Active, 50 Outdated, and 30 In-between. |
+| `phase6_coevolution_raw_169.csv` | 241 | Raw co-evolution records preserved for audit. |
+| `phase6_coevolution_final.csv` | 173 | Valid HPA-to-repository commit pairs from 116 repositories. |
 
-## Requirements
+The six validated HPA files that do not appear in Phase 4 contain unresolved placeholders or malformed metric structures. They do not provide usable metric-level records.
 
-### Hardware
+## Methodological decisions implemented in the notebooks
 
-- Disk: 16 MB for this package. Notebook 3 downloads an additional commit-history archive of about 29 MB, which expands to roughly 300 MB. Reserve 1 GB to be comfortable.
-- Memory: the curated CSV files occupy about 42 MB once loaded, so 4 GB of RAM is sufficient.
-- Network: needed only to install the dependencies, to download the commit-history archive on first run, and to run Notebook 1.
-- No GPU, cluster, or Kubernetes installation is required. The study analyzes manifests as files and never deploys them.
-
-### Software
-
-- Python 3.9 or later. The last successful run used Python 3.12.
-- The Python packages listed in `requirements.txt`.
-- Operating system: Linux, macOS, or Windows. The notebooks use `pathlib` for every path and were executed on Linux and in Google Colab.
-- No Docker or virtual machine is required.
-- A GitHub personal access token, required only by Notebook 1. Notebooks 2 and 3 reproduce the study's analyses without one. See [Notebook 1, the mining stage](#notebook-1-the-mining-stage) for how to create and configure it.
-
-### Tested versions
-
-The last successful end-to-end run of Notebooks 2 and 3 used:
-
-```text
-Python 3.12.13  pandas 3.0.5       numpy 2.5.1       scipy 1.18.0
-seaborn 0.13.2  matplotlib 3.11.1  pyarrow 25.0.0   pyyaml 6.0.3
-requests 2.34.2 python-dotenv 1.2.2 python-dateutil 2.9.0.post0
-urllib3 2.7.0
-```
-
-`requirements.txt` declares lower bounds rather than exact pins, so the package also installs on older Python releases. If you need a byte-identical environment, pin the versions above.
+- The analytical unit for file-level results is the physical YAML file identified by owner, project, and path. Seventeen files contain more than one HPA document and are aggregated at file level.
+- All 9,770 validated HPA paths have a file-specific last-commit date. `pushed_at` was not substituted for a missing file date.
+- HFRS AR2 requires `maxReplicas` to be a finite integer. Thirty-eight retained textual placeholders no longer receive the AR2 point.
+- Control Richness is counted only for `autoscaling/v2beta2` and `autoscaling/v2`. Raw behavior blocks under unsupported APIs remain available for S5.
+- The five archetypes are `Minimal legacy`, `Basic v2-family migration`, `Dual-resource`, `Behavior-aware`, and `Signal-rich`.
+- The final configuration-smell catalogue contains only S1–S6. Preliminary R7 and R8 combinations are not included in results or figures.
+- The final reported pairwise inferential tests are two-sided. Mann–Whitney comparisons use a consistently signed rank-biserial correlation.
+- The archetype intervals use a file-level nonparametric bootstrap with 10,000 resamples, seed 42, and percentile limits at 2.5% and 97.5%.
+- The final sensitivity table contains exactly six scenarios: all data, Active repositories, HPA file age at most two years, at least one star, at least ten stars, and file commit year 2024 or later.
 
 ## Installation
 
-The steps below assume a terminal opened in the package root, which is the directory that contains `README.md`.
-
-### 1. Create an isolated environment
-
-On Linux or macOS:
+Python 3.9 or later is recommended.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-On Windows, using PowerShell:
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-If PowerShell blocks the activation script, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in the same session and try again.
-
-### 2. Install the dependencies
-
-```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-This is the only installation step. There is nothing to compile and nothing to configure.
+On Windows PowerShell:
 
-### 3. Check the installation
-
-Run the command below. It loads the three datasets and prints the study's corpus numbers.
-
-```bash
-python -c "import pandas as pd; \
-print('HPA files      :', len(pd.read_csv('data/hpa_hfrs_full.csv'))); \
-print('metric defs    :', len(pd.read_csv('data/phase4_latest.csv'))); \
-print('repositories   :', len(pd.read_csv('data/hpa_repo_aggregated.csv')))"
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Expected output:
+No GPU, Kubernetes cluster, or container runtime is required.
 
-```text
-HPA files      : 9764
-metric defs    : 16506
-repositories   : 12741
-```
+## Reproducing the frozen analysis
 
-If these three numbers appear, the environment is ready. A `ModuleNotFoundError` means the dependencies were installed outside the active environment; activate it again and repeat step 2.
-
-### 4. Open the notebooks
+Open Jupyter from the repository root:
 
 ```bash
 python -m jupyter lab
 ```
 
-Jupyter opens in the browser. Visual Studio Code also works: open the package folder and select `.venv` as the kernel.
-
-## Running the analysis
-
-The recommended analysis path is to run Notebooks 2 and 3 over the curated CSV files. Notebook 1 rebuilds the corpus from GitHub and is not needed to reproduce the results.
-
-### Notebooks 2 and 3, the reproducible path
-
-Open and run all cells, in this order:
+Run the notebooks in this order:
 
 ```text
+1_mine_hpa_usage.ipynb
 notebook2/2_1_classify_hpa.ipynb
 notebook2/2_2_classify_hpa.ipynb
 notebook2/2_3_classify_hpa.ipynb
@@ -145,91 +101,89 @@ notebook3/3_1_msr_repository_analysis.ipynb
 notebook3/3_2_msr_repository_analysis.ipynb
 ```
 
-Each notebook starts with a bootstrap cell that detects whether the runtime is local or Google Colab, resolves the project directory, verifies the files under `data/`, and creates the output directories. In a local run with the dependencies already installed, the bootstrap changes nothing else.
+Notebook 1 reads the execution mode from the environment. With
+`HPA_RUN_LIVE_COLLECTION` unset, it defaults to frozen reproduction:
 
-Expected results:
+```python
+RUN_LIVE_COLLECTION = (
+    os.environ.get("HPA_RUN_LIVE_COLLECTION", "0").strip().lower()
+    in {"1", "true", "yes"}
+)
+```
 
-- PDF figures written to `data/figures/notebook2/` and `data/figures/notebook3/`, including `fig03_temporal_commit_year.pdf`, `fig30_capability_adoption_over_time.pdf`, `fig_47a_configuration_profiles.pdf`, and `fig17a_hfrs_by_repository_status.pdf`.
-- Summary tables covering the API-version distribution, HFRS classes, archetypes, maintenance status, and configuration risk indicators.
-- Statistical results including the median HFRS of 4 out of 13 and the Mann-Whitney comparison between HPA-active and HPA-outdated repositories.
+In this mode, it reads the frozen CSV files, uses the fixed April 2026 reference timestamp, validates Phase 6, and regenerates only the corrected derived outputs. It does not require a GitHub token and does not refresh repository metadata. Collection cells print a short message indicating that live collection was skipped. The complete April 24 outputs remain in `provenance/1_mine_hpa_usage_executed_2026-04-24.ipynb`.
 
-### Notebook 1, the mining stage
+Notebooks 2 and 3 read the root `data/` directory even when the notebook itself is opened from `notebook2/` or `notebook3/`. Their bootstrap cells verify the SHA-256 hashes of `hpa_repo_aggregated.csv`, `hpa_hfrs.csv`, and `hpa_hfrs_full.csv`. If a downloaded `data.zip` contains the earlier HFRS files, execution stops with an instruction to run Notebook 1 first.
 
-Notebook 1 reruns the GitHub mining. It needs a personal access token, issues around 27,600 API calls, and runs for several hours. Its results also change over time, because repositories are created, edited, and deleted, and because GitHub Code Search caps each query at 1,000 results. Use it to inspect the mining procedure rather than to reproduce the exact corpus.
+On the `methodology-corrections` branch, the bootstrap cells download missing archives from:
 
-Notebooks 2 and 3 do not need a token. The only exception is the optional cell of Notebook 2 that rebuilds the manifest history from the original repositories, which the packaged `repos_history.zip` already provides.
+```text
+https://raw.githubusercontent.com/CallyCa/kubernetes-hpa-empirical-study/methodology-corrections/data.zip
+https://raw.githubusercontent.com/CallyCa/kubernetes-hpa-empirical-study/methodology-corrections/repos_history.zip
+```
 
-#### Why a token is needed
+The default branch can be overridden without editing the notebooks:
 
-Without authentication the GitHub API allows 60 calls per hour, which is not enough for any phase of the mining. A token raises the limit to 5,000 calls per hour. Notebook 1 also uses the GraphQL API, which rejects unauthenticated requests outright.
+```bash
+export HPA_DATA_BRANCH="another-branch"
+```
 
-#### Which token to create
+Figures are written to:
 
-The notebook only reads public data: search results, repository metadata, file contents, and commit dates. It never writes anything.
+```text
+data/figures/notebook2/
+data/figures/notebook3/
+```
 
-- **Fine-grained token (recommended).** Go to *GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*. Set a name and an expiration. Under *Repository access*, `Public Repositories (read-only)` is enough. No extra permission is required, because every fine-grained token already has read-only access to public repositories.
-- **Classic token.** Go to *GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)*. Set a name and an expiration and **leave every scope unchecked**. A token with no scopes can already read public information and gets the 5,000 calls per hour limit.
+## Starting a new live collection
 
-Do not select the `public_repo` scope. It also grants write access to public repositories, which this artifact never needs.
+A new GitHub collection is intentionally separate from reproduction of the frozen results. Start Jupyter with both live-collection variables only when the goal is to construct a new corpus:
 
-Copy the token as soon as GitHub shows it, since the value is not displayed again.
+```bash
+export HPA_RUN_LIVE_COLLECTION=1
+export HPA_LIVE_DATA_DIR="data-live-YYYY-MM-DD"
+python -m jupyter lab
+```
 
-#### Where to put it
-
-Create a file named `.env` in the package root, which is the same directory as `README.md` and the notebooks. Notebook 1 reads `.env` from the current working directory, so it must sit next to the notebook you open, and not in a subfolder or in your home directory.
+Live collection requires a read-only GitHub token in a root `.env` file:
 
 ```text
 GITHUB_TOKEN="github_pat_xxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
-Notes on the format:
+`HPA_LIVE_DATA_DIR` is required in live mode, and Notebook 1 rejects the frozen `data/` directory as its value. Repository metadata, file contents, search results, and activity timestamps can change, so every live run must be treated as a new dataset.
 
-- the variable name must be exactly `GITHUB_TOKEN`;
-- the quotes are optional, and surrounding spaces are stripped;
-- a classic token starts with `ghp_`, and a fine-grained one with `github_pat_`. Both work.
+## Quick validation
 
-If `.env` does not exist, the token cell creates a skeleton file, prints its full path, and stops with an error asking you to fill in the value. Fill it in and run the cell again. On success the cell prints how many characters the token has, and never prints the token itself.
-
-`.env` is listed in `.gitignore`, so it is not committed. Do not redistribute it, and revoke the token on GitHub if it ever leaks.
-
-#### Checking the token
-
-The command below confirms that the token works and shows the remaining rate limit. Run it from the package root with the environment activated:
-
-```bash
-python -c "import os, requests; from dotenv import load_dotenv; load_dotenv('.env'); \
-t = os.getenv('GITHUB_TOKEN','').strip(); \
-r = requests.get('https://api.github.com/rate_limit', headers={'Authorization': f'token {t}'} if t else {}); \
-print('status:', r.status_code); \
-print('core limit:', r.json().get('resources',{}).get('core','(no data)'))"
-```
-
-A working token prints `status: 200` and a core limit of 5,000:
+Run Notebook 1 in its default frozen mode. Its validation cells must report:
 
 ```text
-status: 200
-core limit: {'limit': 5000, 'remaining': 5000, ...}
+HPA files: 9764
+Metric definitions: 16506
+File dates: 9770
 ```
 
-A limit of 60 means the token was not read, so check the file name, the variable name, and the directory. A `status: 401` means the value is invalid, expired, or revoked.
+## Reproducibility scope
 
-## Storage, ethical and legal statements
+The frozen CSV files reproduce the reported analyses. Running the live collection later may produce different repository counts, metadata, commit dates, and maintenance classifications because GitHub changes over time.
 
-The dataset contains metadata and configuration fields extracted from public GitHub repositories. It records repository names, file paths, commit dates, and the parsed contents of HPA manifests. It contains no personal data, no author identity, no credentials, and no repository source code beyond the HPA manifests themselves. Commit metadata is limited to dates and no author information is stored.
+The notebooks use English for Markdown explanations, plot labels, legends, and generated filenames. Generated plots follow the same Seaborn-based visual style.
 
-The mined repositories are public and each remains under its own license. This package redistributes derived data, that is, parsed configuration fields and computed metrics, together with the repository name and file path needed to trace each record back to its origin. Users who intend to redistribute manifest contents should check the license of the corresponding repository. The collection respected the GitHub REST API terms and its rate limits.
+## Ethical and legal notes
 
-The `LICENSE` file applies to this package, which includes the notebooks, the helper code, the curated CSV files, and the figures.
+The study uses public GitHub metadata and configuration fields. The derived datasets retain repository names, file paths, commit dates, and parsed HPA fields required for traceability. They do not store credentials or commit-author identities.
 
-## Reproducibility notes
+Each source repository remains under its own license. Anyone redistributing original manifest content should review the corresponding repository license.
 
-The package supports two levels of reproducibility.
+## Citation
 
-1. Analysis reproducibility, which reruns Notebooks 2 and 3 over the curated CSV files. The results are deterministic and reproduce the study's analyses.
-2. Pipeline reproducibility, which reruns Notebook 1 and rebuilds the corpus. The mining stage depends on the state of GitHub at execution time, so the resulting corpus may differ from the archived study corpus.
-
-Every intermediate artifact of the mining stage is persisted as CSV, so the pipeline can be inspected phase by phase without repeating the API calls.
-
-## License
-
-This package is released under the MIT License. See `LICENSE`.
+```bibtex
+@misc{rodrigues2026hpa,
+  author    = {Rodrigues, Thiago Serafim and Ribeiro J{\'u}nior, Humberto F. and Mendon{\c{c}}a, Nabor das Chagas},
+  title     = {Horizontal Pod Autoscaler Configuration and Maintenance Study},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.21422468},
+  url       = {https://doi.org/10.5281/zenodo.21422468}
+}
+```

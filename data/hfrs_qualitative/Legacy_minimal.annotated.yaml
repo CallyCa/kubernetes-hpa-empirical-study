@@ -1,0 +1,113 @@
+# HFRS annotation  |  3/13  [Basic]
+# Source     : https://github.com/ConsoleCatzirl/learn-k8s/blob/HEAD/deploy/app.yaml
+# Repository : github.com/ConsoleCatzirl/learn-k8s
+# File       : deploy/app.yaml
+#   SR = 0/5  (SR1=0 SR2=0 SR3=0 SR4=0 SR5=0)
+#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
+# ----------------------------------------------------------
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: fastapp-cert
+spec:
+  secretName: fastapp-tls
+  duration: 336h
+  renewBefore: 72h
+  issuerRef:
+    kind: Issuer
+    name: selfsigned-issuer
+  commonName: "test.example.com"
+  isCA: true
+  dnsNames:
+  - "test.example.com"
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fastapp-in
+  labels:
+    app: fastapp-in
+  annotations:
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+spec:
+  tls:
+    - hosts:
+      - test.example.com
+      secretName: fastapp-tls
+  rules:
+  - host: test.example.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: fastapp-lb
+            port:
+              number: 80
+        path: /(ok|load)
+        pathType: Prefix
+---
+apiVersion: v1  # SR1=0 (v1: no spec.metrics[])
+kind: Service
+metadata:
+  name: fastapp-lb
+  labels:
+    app: fastapp-lb
+spec:
+  ports:
+    - port: 80
+  selector:
+    app: fastapp
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapp
+  labels:
+    app: fastapp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: fastapp
+  template:
+    metadata:
+      labels:
+        app: fastapp
+    spec:
+      containers:
+      - name: fastapp
+        image: registry.minikube/learn-k8s:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: 600m
+        livenessProbe:
+          exec:
+            command:
+              - curl
+              - --fail
+              - http://localhost/ok
+          initialDelaySeconds: 15
+          periodSeconds: 30
+
+---
+apiVersion: autoscaling/v1  # SR1=0 (v1: no spec.metrics[])
+kind: HorizontalPodAutoscaler
+metadata:
+  name: fastapp-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: fastapp
+  minReplicas: 3  # AR1=+1
+  maxReplicas: 5  # AR2=+1
+  targetCPUUtilizationPercentage: 10

@@ -1,0 +1,56 @@
+Owner,Project,File Path,apiVersion,max_replicas_raw,previous_AR2,AR2,raw_has_behavior,behavior_supported_by_api,unsupported_behavior,previous_CR,CR,previous_HFRS,HFRS,HFRS_delta,correction
+AFKD98,LLM_devops,Optimizations_Final/DeepSeek/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,2,1,1,True,False,True,2,0,7,5,-2,behavior unsupported by API schema
+AFKD98,LLM_devops,config/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,2,1,1,True,False,True,2,0,7,5,-2,behavior unsupported by API schema
+AFKD98,LLM_devops,config_v2_feedback/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,2,1,1,True,False,True,2,0,7,5,-2,behavior unsupported by API schema
+AFKD98,LLM_devops,config_v2_feedback/generated_configs_v2/pgsql/deepseek_none/level_5/config_4.yaml,autoscaling/v2beta1,3,1,1,True,False,True,2,0,8,6,-2,behavior unsupported by API schema
+AFKD98,LLM_devops,config_v2_feedback_v2/generated_configs/dask/codellama7binstruct_comb/level_5/config_4.yaml,autoscaling/v2beta1,2,1,1,True,False,True,2,0,7,5,-2,behavior unsupported by API schema
+GMH233,mini_k8s,cmd/kubectl/testyaml/hpa-cpu.yaml,v1,3,1,1,True,False,True,1,0,3,2,-1,behavior unsupported by API schema
+PedroHenriques,reference_data,src/Notification/Infrastructure/hpa.yml,autoscaling/v2,${NOTIFICATION_MS_MAX_REPLICAS},1,0,True,True,False,4,4,10,9,-1,invalid or unresolved maxReplicas
+RYANCOAL9999,DisSystem,kubernetes/scaling/hpa_publisher.yaml,autoscaling/v1,10,1,1,True,False,True,4,0,10,6,-4,behavior unsupported by API schema
+WANGWENZHOU99,wujindelagelangri,kubernetes/config/app.yaml,autoscaling/v2beta1,__APP_MAX_REPLICA__,1,0,False,False,False,0,0,5,4,-1,invalid or unresolved maxReplicas
+Waseem786555,Pi,kubernetes/config/app.yaml,autoscaling/v2beta1,__APP_MAX_REPLICA__,1,0,False,False,False,0,0,5,4,-1,invalid or unresolved maxReplicas
+airavata-courses,PixelGram,OpenShift/openshift.yaml,autoscaling/v2beta2,__MAX_REPLICA__,1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+airavata-courses,PixelGram,k8s/kube.yaml,autoscaling/v2beta1,__MAX_REPLICA__,1,0,False,False,False,0,0,3,2,-1,invalid or unresolved maxReplicas
+andypangaribuan,squirrel,template/hpa.yml,autoscaling/v2,$KYML_HPA_MAX_REPLICA,1,0,True,True,False,4,4,11,10,-1,invalid or unresolved maxReplicas
+cloudymoma,rustmq,gke/base/hpa.yaml,autoscaling/v2,${BROKER_MAX_COUNT},1,0,True,True,False,4,4,13,12,-1,invalid or unresolved maxReplicas
+delta-exchange,chatwoot,kubernetes/deployment-template-rails.yml,autoscaling/v2,MAX_REPLICAS,1,0,True,True,False,4,4,11,10,-1,invalid or unresolved maxReplicas
+devops-pro-mota,k8s-template,hpa.yml,autoscaling/v1,${MAX_REPLICA},1,0,False,False,False,0,0,3,2,-1,invalid or unresolved maxReplicas
+erkerc,gitops-demo,applications/demo-windows-vmpool/manifests/hpa.yaml,autoscaling/v1,10,1,1,True,False,True,2,0,5,3,-2,behavior unsupported by API schema
+genixpro,scopeberry,deployment/api/api_autoscaler.yaml,autoscaling/v1,__MAXIMUM_REPLICATIONS__,1,0,False,False,False,0,0,3,2,-1,invalid or unresolved maxReplicas
+genixpro,scopeberry,deployment/frontend/frontend_autoscaler.yaml,autoscaling/v1,__MAXIMUM_REPLICATIONS__,1,0,False,False,False,0,0,3,2,-1,invalid or unresolved maxReplicas
+goldiusleonard,Portfolio,ud_project/amu-categoryengine/k8s-hpa.yaml,autoscaling/v2,${MAX_REPLICAS},1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+goldiusleonard,Portfolio,ud_project/apas-sentimentanalysis/k8s-hpa.yaml,autoscaling/v2,${MAX_REPLICAS},1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+goldiusleonard,Portfolio,ud_project/kianggeh/k8s-hpa.yaml,autoscaling/v2,${MAX_REPLICAS},1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+goldiusleonard,Portfolio,ud_project/koohrang-commentrisk/k8s-hpa.yaml,autoscaling/v2,${MAX_REPLICAS},1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+goldiusleonard,Portfolio,ud_project/newsapi/k8s-hpa.yaml,autoscaling/v2,${MAX_REPLICAS},1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+goldiusleonard,Portfolio,ud_project/radar-frontend/k8s-hpa.yaml,autoscaling/v2,${MAX_REPLICAS},1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+goldiusleonard,Portfolio,ud_project/sedim/k8s-hpa.yaml,autoscaling/v2,${MAX_REPLICAS},1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+goldiusleonard,Portfolio,ud_project/volga-audioprocess/k8s-hpa.yaml,autoscaling/v2,${MAX_REPLICAS},1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+igor-henriques,AzulDeployFilesGenerator,src/AzulDeployFilesGenerator.Application/Files/Consumer/k8sdeploy.yaml,autoscaling/v2,__k8s.app.resources.max.replicas__,1,0,False,True,False,0,0,6,5,-1,invalid or unresolved maxReplicas
+jguillemat,rhthsa-openshift-demo,manifests/backend-cpu-hpa.yaml,autoscaling/v1,5,1,1,True,False,True,4,0,7,3,-4,behavior unsupported by API schema
+kseremet,openshift-virtualization-demo,applications/demo-windows-vmpool/manifests/hpa.yaml,autoscaling/v1,10,1,1,True,False,True,2,0,5,3,-2,behavior unsupported by API schema
+kulkarnisriranga9676,EFK,deploy.yaml,autoscaling/v1,MAX_REPLICAS,1,0,False,False,False,0,0,3,2,-1,invalid or unresolved maxReplicas
+lc-2025,kubernetes,examples/manifests/horizontalpodautoscaler.yaml,autoscaling/v1,6,1,1,True,False,True,2,0,5,3,-2,behavior unsupported by API schema
+mberthos,curso-alura-azure,deploy/dev/deployment.yml,autoscaling/v2beta2,_HPA_MAX_,1,0,False,True,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+meetpatel1111,one-click-k8s-deployment,k8s/k8sgpt-google.yaml,autoscaling/v2,${K8SGPT_HPA_MAX},1,0,True,True,False,4,4,8,7,-1,invalid or unresolved maxReplicas
+meetpatel1111,one-click-k8s-deployment,k8s/k8sgpt-openai.yaml,autoscaling/v2,${K8SGPT_HPA_MAX},1,0,True,True,False,4,4,8,7,-1,invalid or unresolved maxReplicas
+meetpatel1111,one-click-k8s-deployment,k8s/nodejs-app.yaml,autoscaling/v2,${NODEJS_HPA_MAX},1,0,True,True,False,4,4,8,7,-1,invalid or unresolved maxReplicas
+meetpatel1111,one-click-k8s-deployment-azure,k8s/k8sgpt-google.yaml,autoscaling/v2,${K8SGPT_HPA_MAX},1,0,True,True,False,4,4,8,7,-1,invalid or unresolved maxReplicas
+meetpatel1111,one-click-k8s-deployment-azure,k8s/k8sgpt-openai.yaml,autoscaling/v2,${K8SGPT_HPA_MAX},1,0,True,True,False,4,4,8,7,-1,invalid or unresolved maxReplicas
+mschreib28,research-agents-tmux-orchestration,sms-booking-assistant/aws/eks-autoscaling.yaml,autoscaling.k8s.io/v2,10,1,1,True,False,True,4,0,11,7,-4,behavior unsupported by API schema
+quckapp,infrastructure,k8s/services/spring-boot/auth-service.yaml,autoscaling/api/v1,10,1,1,True,False,True,4,0,11,7,-4,behavior unsupported by API schema
+ralph-church,Utility-APIs,k8s.yaml,autoscaling/v1,${ #toInt( parameters.maxReplicas ) },1,0,False,False,False,0,0,3,2,-1,invalid or unresolved maxReplicas
+ramakrishna2709,DevOpsTraining,Project/Apps-with-Kuberntes/apipipeline/kube/hpa-memory-cpu.yml,autoscaling/v1,maxHPA,1,0,False,False,False,0,0,4,3,-1,invalid or unresolved maxReplicas
+ramakrishna2709,DevOpsTraining,Project/Apps-with-Kuberntes/nodepipeline/kube/hpa.yml,autoscaling/v1,maxHPA,1,0,False,False,False,0,0,3,2,-1,invalid or unresolved maxReplicas
+rhthsa,openshift-demo,manifests/backend-cpu-hpa.yaml,autoscaling/v1,5,1,1,True,False,True,4,0,7,3,-4,behavior unsupported by API schema
+sunkken,devops_kubernetes,examples/gke-part/cpu-shredder/horizontalpodautoscaler.yaml,autoscaling/v1,6,1,1,True,False,True,2,0,5,3,-2,behavior unsupported by API schema
+tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/manifests/sec09/resources/hpa-template.yaml,autoscaling/v2,[{None: None}],1,0,True,True,False,2,2,9,8,-1,invalid or unresolved maxReplicas
+tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/resources/Github-kubernetes-course/sec09-auto-scale/resources/hpa-template.yaml,autoscaling/v2,[{None: None}],1,0,True,True,False,2,2,9,8,-1,invalid or unresolved maxReplicas
+tarsoqueiroz,aboutContainers,Kubernetes/Kubernetes from Scratch/resources/sec11-hpa-04-metrics-server-install/hpa-template.yaml,autoscaling/v2,[{None: None}],1,0,True,True,False,2,2,9,8,-1,invalid or unresolved maxReplicas
+thitruongsicom,ci-template,nginx.k8s.yaml,autoscaling/v2beta1,${SCALE_MAX},1,0,False,False,False,0,0,3,2,-1,invalid or unresolved maxReplicas
+vintu2001,TensorFleet,kubernetes/service.yaml,autoscaling.k8s.io/v2,10,1,1,True,False,True,4,0,11,7,-4,behavior unsupported by API schema
+virtualmo,rp2-epif,TESTING_DATA/yaml_configurable/epi-bf-hpa.yaml,autoscaling/v2beta2,MAX_REPLICAS,1,0,False,True,False,0,0,5,4,-1,invalid or unresolved maxReplicas
+woolrab6,Publicpi,kubernetes/config/app.yaml,autoscaling/v2beta1,__APP_MAX_REPLICA__,1,0,False,False,False,0,0,5,4,-1,invalid or unresolved maxReplicas
+woolrab6,sturdy-bassoon,kubernetes/config/app.yaml,autoscaling/v2beta1,__APP_MAX_REPLICA__,1,0,False,False,False,0,0,5,4,-1,invalid or unresolved maxReplicas
+woolrab6,upgraded-pi,kubernetes/config/app.yaml,autoscaling/v2beta1,__APP_MAX_REPLICA__,1,0,False,False,False,0,0,5,4,-1,invalid or unresolved maxReplicas
+yhsomani,startup,k8s/multi-region.yaml,v1,20,1,1,True,False,True,4,0,10,6,-4,behavior unsupported by API schema

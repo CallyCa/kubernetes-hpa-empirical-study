@@ -1,0 +1,30 @@
+# HFRS annotation  |  6/13  [Moderate]
+# Source     : https://github.com/ngoiThu0/thesis/blob/HEAD/package-analysis/infra/worker/scaler.yaml
+# Repository : github.com/ngoiThu0/thesis
+# File       : package-analysis/infra/worker/scaler.yaml
+#   SR = 3/5  (SR1=1 SR2=0 SR3=1 SR4=1 SR5=0)
+#   CR = 0/4  (CR1=0 CR2=0 CR3=0 CR4=0)
+#   AR = 3/4  (AR1=1 AR2=1 AR3=1 AR4=0)
+# ----------------------------------------------------------
+apiVersion: autoscaling/v2beta2  # SR1=+1 (autoscaling/v2beta2)
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pubsub
+spec:
+  minReplicas: 1  # AR1=+1
+  maxReplicas: 1500  # AR2=+1
+  metrics:  # 1 metric(s)
+  - external:
+      metric:
+        name: pubsub.googleapis.com|subscription|num_undelivered_messages
+        selector:
+          matchLabels:
+            resource.labels.subscription_id: workers
+      target:
+        type: AverageValue
+        averageValue: 1  # AR3=+1 (averageValue=1)
+    type: External
+  scaleTargetRef:
+    apiVersion: apps/v1  # SR1=+1 (apps/v1)
+    kind: Deployment
+    name: workers-deployment
